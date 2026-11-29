@@ -271,6 +271,11 @@ async function aiPhrase() {
   } catch (e) {
     console.warn('Phrase IA indisponible', e);
     el.innerHTML = phrase(); // repli sur les phrases modèles
+    // Diagnostic temporaire : affiche la raison en petit sous la phrase.
+    const why = document.createElement('small');
+    why.style.cssText = 'display:block;margin-top:.6em;font-size:.7em;opacity:.6;font-style:normal';
+    why.textContent = 'IA indisponible : ' + (e.name === 'AbortError' ? 'délai dépassé (15 s)' : String(e.message || e)).slice(0, 200);
+    el.appendChild(why);
   }
 }
 
