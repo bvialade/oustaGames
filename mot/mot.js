@@ -255,7 +255,7 @@ async function aiPhrase() {
   const pretty = (w) => words.get(w) || w.toLowerCase();
   try {
     const ctl = new AbortController();
-    setTimeout(() => ctl.abort(), 15000);
+    setTimeout(() => ctl.abort(), 30000);
     const r = await fetch(PHRASE_API, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -274,7 +274,7 @@ async function aiPhrase() {
     // Diagnostic temporaire : affiche la raison en petit sous la phrase.
     const why = document.createElement('small');
     why.style.cssText = 'display:block;margin-top:.6em;font-size:.7em;opacity:.6;font-style:normal';
-    why.textContent = 'IA indisponible : ' + (e.name === 'AbortError' ? 'délai dépassé (15 s)' : String(e.message || e)).slice(0, 200);
+    why.textContent = 'IA indisponible : ' + (e.name === 'AbortError' ? 'délai dépassé (30 s)' : String(e.message || e)).slice(0, 200);
     el.appendChild(why);
   }
 }
