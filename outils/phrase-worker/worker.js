@@ -53,7 +53,7 @@ export default {
       },
       body: JSON.stringify({
         model: env.MODEL || 'claude-opus-5-5',
-        max_tokens: 300,
+        max_tokens: 2000, // marge si le modèle réfléchit avant d'écrire
         system,
         messages: [{ role: 'user', content: prompt }],
       }),
@@ -65,7 +65,11 @@ export default {
     }
     const data = await r.json();
     const text = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
-    if (!text) return new Response('Réponse vide', { status: 502, headers: cors });
+    if (!text) {
+      const why = `Réponse vide (arrêt : ${data.stop_reason}, blocs : ${(data.content || []).map((b) => b.type).join('+') || 'aucun'})`;
+      console.log(why);
+      return new Response(why, { status: 502, headers: cors });
+    }
     return Response.json({ phrase: text.slice(0, 300) }, { headers: cors });
   },
 };
