@@ -24,6 +24,14 @@
 
   const root = document.documentElement;
   root.classList.add('noel');
+
+  // Icône de Noël (icons/noel/) : iOS la lit au moment où on ajoute le site à l'écran d'accueil.
+  document.querySelectorAll('link[rel="apple-touch-icon"], link[rel="icon"]').forEach((l) => {
+    const h = l.getAttribute('href');
+    if (h && !h.includes('icons/noel/')) l.setAttribute('href', h.replace('icons/', 'icons/noel/'));
+  });
+  const man = document.querySelector('link[rel="manifest"]');
+  if (man) man.setAttribute('href', man.getAttribute('href').replace('manifest.webmanifest', 'manifest-noel.webmanifest'));
   const deco = script && script.dataset.deco === 'neige';
   if (!deco) return;
   root.classList.add('noel-deco');

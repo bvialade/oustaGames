@@ -50,12 +50,57 @@
     @keyframes lueur { 50% { box-shadow: 0 0 0 3px #f4c95d, 0 0 34px rgba(244,201,93,1); } }
     .d.shake { animation: secoue .4s; }
     @keyframes secoue { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
-    /* Battant qui s'ouvre au toucher de la case du jour. */
-    .d .battant {
-      position: absolute; inset: 0; border-radius: inherit; background: var(--c); box-shadow: inset 0 0 0 1.5px #f4c95d;
-      transform-origin: left; animation: ouvre .7s cubic-bezier(.5,0,.3,1) forwards; display: grid; place-items: center;
+    /* Arrivée des portes en cascade, en basculant comme un volet. */
+    .grid { perspective: 900px; }
+    .d { animation: arrive .55s cubic-bezier(.2,.9,.3,1.25) calc(var(--i, 0) * 28ms) both; transform-origin: 50% 0; }
+    @keyframes arrive { from { opacity: 0; transform: rotateX(-75deg) translateY(-8px) scale(.9); } }
+    .d.today { animation: arrive .55s cubic-bezier(.2,.9,.3,1.25) calc(var(--i, 0) * 28ms) both, lueur 1.6s ease-in-out .8s infinite, frisson 4s ease-in-out 1.2s infinite; }
+    @keyframes frisson { 0%, 84%, 100% { rotate: 0deg; } 87% { rotate: -4deg; } 90% { rotate: 4deg; } 93% { rotate: -2deg; } 96% { rotate: 1deg; } }
+    /* Ruban doré autour de la case du jour. */
+    .d.today::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(90deg, transparent 44%, rgba(244,201,93,.85) 44% 56%, transparent 56%),
+                  linear-gradient(transparent 40%, rgba(244,201,93,.85) 40% 52%, transparent 52%);
     }
-    @keyframes ouvre { to { transform: rotateY(-105deg); } }
+    .d .noeud { position: absolute; top: -12px; left: 50%; translate: -50% 0; font-size: 1.5rem; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); animation: noeud 2.2s ease-in-out infinite; }
+    @keyframes noeud { 50% { transform: scale(1.12) rotate(6deg); } }
+    .d.shake { animation: secoue .4s; }
+    .d .cadenas { position: absolute; top: 30%; font-size: 1.1rem; pointer-events: none; animation: cadenas .9s ease-out forwards; }
+    @keyframes cadenas { 0% { transform: translateY(0) scale(.6); opacity: 0; } 25% { transform: translateY(-14px) scale(1.15); opacity: 1; } 100% { transform: translateY(-46px) scale(1); opacity: 0; } }
+
+    /* Ouverture : deux battants qui pivotent sur une lumière dorée. */
+    .d.ouvre { background: radial-gradient(circle, #fffbe8, #f4c95d 70%); overflow: hidden; box-shadow: 0 0 0 3px #f4c95d, 0 0 40px rgba(255,210,63,.9); z-index: 2; }
+    .d.ouvre .b-g, .d.ouvre .b-d {
+      position: absolute; top: 0; bottom: 0; width: 50%; background: var(--c); box-shadow: inset 0 0 0 1.5px #f4c95d;
+      animation: .6s cubic-bezier(.55,0,.25,1) forwards;
+    }
+    .d.ouvre .b-g { left: 0; transform-origin: left; border-radius: 14px 0 0 14px; animation-name: battantG; }
+    .d.ouvre .b-d { right: 0; transform-origin: right; border-radius: 0 14px 14px 0; animation-name: battantD; }
+    @keyframes battantG { to { transform: rotateY(-115deg); filter: brightness(.6); } }
+    @keyframes battantD { to { transform: rotateY(115deg); filter: brightness(.6); } }
+    .rayons {
+      position: absolute; left: 50%; top: 50%; width: 260%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none;
+      background: repeating-conic-gradient(rgba(255,255,255,.55) 0 8deg, transparent 8deg 24deg);
+      -webkit-mask: radial-gradient(circle, #000 15%, transparent 62%); mask: radial-gradient(circle, #000 15%, transparent 62%);
+      animation: tourne 9s linear infinite;
+    }
+    @keyframes tourne { to { rotate: 360deg; } }
+    .zoom {
+      position: fixed; z-index: 20; border-radius: 14px; pointer-events: none;
+      background: radial-gradient(circle at 50% 40%, #fffbe8, #f4c95d 60%, #b8892a);
+      transition: all .42s cubic-bezier(.7,0,.2,1);
+    }
+    .zoom.plein { left: 0 !important; top: 0 !important; width: 100vw !important; height: 100dvh !important; border-radius: 0; }
+    .zoom.fin { opacity: 0; transition: opacity .4s ease; }
+
+    /* Confettis */
+    .confettis { position: fixed; width: 0; height: 0; z-index: 30; pointer-events: none; }
+    .confettis i { position: absolute; left: 0; top: 0; animation: confetti var(--d) cubic-bezier(.15,.7,.3,1) forwards; }
+    @keyframes confetti {
+      0% { transform: translate(0, 0) rotate(0) scale(.4); opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translate(var(--x), calc(var(--y) + 160px)) rotate(var(--r)) scale(1); opacity: 0; }
+    }
 
     .sapin { margin-top: 16px; padding: 14px; border-radius: 22px; background: var(--panel); display: flex; gap: 14px; align-items: center; }
     .sapin svg { flex: none; width: 140px; height: 176px; overflow: visible; }
@@ -64,23 +109,47 @@
     .sapin .etoile { transition: opacity .6s; }
     .sapin .etoile.on { filter: drop-shadow(0 0 6px #ffd23f); animation: brille 2s ease-in-out infinite; }
     @keyframes brille { 50% { filter: drop-shadow(0 0 14px #ffd23f); } }
-    .sapin .nouvelle { animation: tombe .6s cubic-bezier(.2,.9,.3,1.3) both; }
-    @keyframes tombe { from { transform: translateY(-30px); opacity: 0; } }
+    .sapin .nouvelle { animation: tombe .9s cubic-bezier(.3,1.4,.5,1) .7s both; }
+    @keyframes tombe { 0% { transform: translateY(var(--y, -40px)); opacity: 0; } 30% { opacity: 1; } }
+    .sapin .lum { animation: lum 1.8s ease-in-out infinite; }
+    @keyframes lum { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .sapin .etoile.allume { transform-box: fill-box; transform-origin: center; animation: allume 1.2s cubic-bezier(.2,.9,.3,1.4) 1s both, brille 2s ease-in-out 2.2s infinite; }
+    @keyframes allume { 0% { transform: scale(0) rotate(-180deg); } }
+    .sapin.fete { animation: fete 1.4s ease .6s; }
+    @keyframes fete { 30% { box-shadow: 0 0 0 3px #e0b04a, 0 0 30px rgba(224,176,74,.6); } }
+    @media (prefers-reduced-motion: reduce) {
+      .d, .d.today, .d .noeud, .porte .cadeau, .rayons, .card.monte, .bilan.entre, .sapin .lum, .sapin .nouvelle, .sapin .etoile.allume { animation: none !important; }
+    }
 
     /* Une case ouverte */
     .porte {
       perspective: 700px; height: 160px; position: relative; margin: 4px 0 14px; border-radius: 20px;
       background: radial-gradient(circle at 50% 45%, #fff6e6, #f4c95d 75%); display: grid; place-items: center; font-size: 4.2rem;
     }
-    .porte .battant {
+    .porte .battant { z-index: 1;
       position: absolute; left: 0; top: 0; bottom: 0; width: 50%; border-radius: 20px 0 0 20px; background: #0f5132;
       box-shadow: inset 0 0 0 2px #f4c95d; transform-origin: left; transform: rotateY(-62deg);
       display: grid; place-items: center; font: 700 2.4rem Georgia, serif; color: #f4c95d;
       animation: entrouvre .8s cubic-bezier(.5,0,.3,1) both;
     }
     @keyframes entrouvre { from { transform: rotateY(0); } }
-    .porte .cadeau { transition: transform .5s cubic-bezier(.2,.9,.3,1.4); }
-    .porte.gagne .cadeau { transform: scale(1.15) rotate(-6deg); }
+    .porte { overflow: hidden; }
+    .porte .rayons { width: 170%; opacity: .7; }
+    .porte.gagne .rayons { opacity: 1; animation-duration: 5s; }
+    .porte .cadeau { position: relative; animation: cadeau .7s cubic-bezier(.2,.9,.3,1.5) .25s both, balance 3s ease-in-out 1s infinite; }
+    @keyframes cadeau { from { transform: scale(0) rotate(-30deg); } }
+    @keyframes balance { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
+    .porte .cadeau.pop { animation: pop .65s cubic-bezier(.2,.9,.3,1.6) both, balance 3s ease-in-out 1s infinite; }
+    @keyframes pop { 0% { transform: scale(1); } 28% { transform: scale(.2) rotate(25deg); } 60% { transform: scale(1.35) rotate(-8deg); } 100% { transform: scale(1.12); } }
+    .porte.gagne .cadeau { scale: 1.12; }
+    .card.monte { animation: monte .5s cubic-bezier(.2,.9,.3,1.1) .15s both; }
+    @keyframes monte { from { transform: translateY(40px); opacity: 0; } }
+    .bilan.entre { animation: monte .45s cubic-bezier(.2,.9,.3,1.2) .2s both; }
+    .choix button { transition: transform .12s; }
+    .choix button:active { transform: scale(.97); }
+    .choix button.bon { animation: bon .5s ease; }
+    @keyframes bon { 40% { transform: scale(1.04); } }
+    .choix button.mauvais { animation: secoue .35s; }
     .card { background: var(--card); color: #2a0a12; border-radius: 22px; padding: 16px; }
     .card .k { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--rouge); }
     .card h2 { margin: 4px 0 8px; font: 700 1.35rem Georgia, serif; }
