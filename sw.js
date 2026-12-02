@@ -1,9 +1,10 @@
 // Garde les fichiers en cache pour jouer hors connexion.
 // Les fichiers sont toujours redemandés au réseau d'abord, donc les mises à jour arrivent seules.
-const VERSION = 'v28';
+const VERSION = 'v29';
 const CORE = [
   './', 'index.html', 'style.css', 'stats.js', 'noel.js', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/apple-touch-icon.png',
+  'icons/icon-192.png', 'icons/apple-touch-icon.png', 'manifest-noel.webmanifest',
+  'icons/noel/icon-192.png', 'icons/noel/apple-touch-icon.png',
   'mot/', 'mot/index.html', 'mot/mot.js', 'mot/words.js', 'mot/dico/5.txt',
   'geo/', 'geo/index.html', 'geo/geo.js', 'geo/countries.js', 'geo/indices.js',
   'frontieres/', 'frontieres/index.html', 'frontieres/frontieres.js', 'frontieres/data.js',

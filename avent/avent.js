@@ -110,14 +110,25 @@ function sapin(nouvelle) {
   let s = `<polygon points="60,10 88,52 32,52" fill="#0f7a4a"/><polygon points="60,30 98,88 22,88" fill="#0d6b41"/>
     <polygon points="60,58 110,128 10,128" fill="#0b5e39"/><rect x="52" y="128" width="16" height="16" rx="2" fill="#6b3410"/>
     <path d="M38 50 Q60 58 84 48 M30 86 Q60 96 94 84 M18 124 Q60 134 104 122" stroke="#e0b04a" stroke-width="1.5" fill="none" opacity=".7"/>`;
+  // Petites lumières le long des guirlandes, qui clignotent en décalé.
+  [[38, 50, 84, 48, 58], [30, 86, 94, 84, 96], [18, 124, 104, 122, 134]].forEach(([x1, y1, x2, y2, yc], g) => {
+    for (let k = 1; k < 6; k++) {
+      const t = k / 6, x = (1 - t) * (1 - t) * x1 + 2 * t * (1 - t) * 60 + t * t * x2, y = (1 - t) * (1 - t) * y1 + 2 * t * (1 - t) * yc + t * t * y2;
+      s += `<circle class="lum" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" fill="${['#ffd23f', '#ff6b6b', '#fff'][(k + g) % 3]}" style="animation-delay:-${((k * 0.37 + g * 0.5) % 1.8).toFixed(2)}s"/>`;
+    }
+  });
   for (let n = 1; n <= 24; n++) {
     const [x, y] = PLACES[MELANGE[n - 1]];
-    if (ok[n]) s += `<text x="${x.toFixed(1)}" y="${y + 4}" font-size="12" text-anchor="middle"${n === nouvelle ? ' class="nouvelle"' : ''}${ok[n].argent ? ' opacity=".75"' : ''}>${CASES[n - 1].e}</text>`;
+    if (ok[n]) s += `<text x="${x.toFixed(1)}" y="${y + 4}" font-size="12" text-anchor="middle"${n === nouvelle ? ` class="nouvelle" style="--y:-${y + 20}px"` : ''}${ok[n].argent ? ' opacity=".75"' : ''}>${CASES[n - 1].e}</text>`;
     else s += `<circle cx="${x.toFixed(1)}" cy="${y}" r="2.2" fill="#fff" opacity=".18"/>`;
   }
   const etoile = !!ok[24];
-  s += `<text class="etoile${etoile ? ' on' : ''}" x="60" y="13" font-size="18" text-anchor="middle" opacity="${etoile ? 1 : .25}">⭐</text>`;
+  s += `<text class="etoile${etoile ? ' on' : ''}${etoile && nouvelle === 24 ? ' allume' : ''}" x="60" y="13" font-size="18" text-anchor="middle" opacity="${etoile ? 1 : .25}">⭐</text>`;
   $('sapin').innerHTML = s;
+  if (nouvelle) {
+    const carte = document.querySelector('.sapin');
+    carte.classList.remove('fete'); void carte.offsetWidth; carte.classList.add('fete');
+  }
   const nb = Object.keys(ok).length;
   $('sapin-t').textContent = `Mon sapin · ${nb}/24`;
   $('sapin-p').textContent = etoile && nb === 24 ? 'Il est complet, et l\'étoile brille. Joyeux Noël !'
@@ -131,11 +142,11 @@ function calendrier(nouvelle) {
   $('sub').textContent = jour === 0 ? 'Rendez-vous le 1er décembre pour ouvrir la première case !'
     : jour > 24 ? 'Noël est passé, mais toutes les cases restent ouvertes jusqu\'au 6 janvier.'
     : 'Une case par jour, jusqu\'au 24 décembre';
-  $('grid').innerHTML = ORDRE.map((n) => {
+  $('grid').innerHTML = ORDRE.map((n, i) => {
     const c = COULEURS[(n * 5) % COULEURS.length], ok = data.cases[n];
-    if (ok) return `<button class="d done ${ok.argent ? 'argent ' : ''}${GRANDES[n] || ''}" data-n="${n}"><small>${n}</small>${CASES[n - 1].e}</button>`;
+    if (ok) return `<button class="d done ${ok.argent ? 'argent ' : ''}${GRANDES[n] || ''}" data-n="${n}" style="--i:${i}"><small>${n}</small>${CASES[n - 1].e}</button>`;
     const etat = n === jour ? 'today' : n > jour ? 'lock' : '';
-    return `<button class="d ${etat} ${GRANDES[n] || ''}" style="--c:${c}" data-n="${n}" aria-label="Case ${n}">${n}</button>`;
+    return `<button class="d ${etat} ${GRANDES[n] || ''}" style="--c:${c};--i:${i}" data-n="${n}" aria-label="Case ${n}">${n === jour ? '<span class="noeud" aria-hidden="true">🎀</span>' : ''}${n}</button>`;
   }).join('');
   sapin(nouvelle);
 }
@@ -145,16 +156,25 @@ $('grid').addEventListener('click', (ev) => {
   const n = +b.dataset.n;
   if (n > jour) {
     b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+    const k = document.createElement('span'); k.className = 'cadenas'; k.textContent = '🔒'; b.append(k);
+    setTimeout(() => k.remove(), 900);
     toast(jour === 0 ? 'Patience, le calendrier commence le 1er décembre !' : `Patience ! Cette case s'ouvre le ${n} décembre.`);
     return;
   }
   if (data.cases[n] || matchMedia('(prefers-reduced-motion: reduce)').matches) { location.hash = n; return; }
-  // Le battant de la porte pivote, puis on entre dans la case.
-  const bat = document.createElement('span');
-  bat.className = 'battant'; bat.style.setProperty('--c', b.style.getPropertyValue('--c')); bat.textContent = n;
-  b.textContent = ''; b.style.background = 'radial-gradient(circle, #fff6e6, #f4c95d)';
-  b.append(bat);
-  setTimeout(() => { location.hash = n; }, 650);
+  // Les deux battants s'ouvrent sur une lumière dorée, puis la case grandit jusqu'à remplir l'écran.
+  const c = b.style.getPropertyValue('--c');
+  b.classList.remove('today'); b.classList.add('ouvre');
+  b.innerHTML = `<i class="rayons"></i><span class="b-g" style="--c:${c}"></span><span class="b-d" style="--c:${c}"></span>`;
+  vibre(15);
+  setTimeout(() => {
+    const r = b.getBoundingClientRect(), z = document.createElement('div');
+    z.className = 'zoom';
+    z.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+    document.body.append(z);
+    requestAnimationFrame(() => requestAnimationFrame(() => z.classList.add('plein')));
+    setTimeout(() => { location.hash = n; z.classList.add('fin'); setTimeout(() => z.remove(), 450); }, 420);
+  }, 620);
 });
 
 // ---------- Une case ----------
@@ -172,8 +192,8 @@ function ouvrir(n) {
       `<form class="rep" id="rep"><input id="rep-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Ta réponse"><button>OK</button></form>
        <button class="aide" id="aide" hidden>Je donne ma langue au chat</button>`;
   }
-  $('case').innerHTML = `<div class="porte${fait ? ' gagne' : ''}" id="porte"><span class="cadeau">${fait ? c.e : '🎁'}</span><div class="battant">${n}</div></div>
-    <div class="card"><div class="k">${date} · ${titre}</div><h2>Case n°${n}</h2>${corps}<div id="fin"></div></div>`;
+  $('case').innerHTML = `<div class="porte${fait ? ' gagne' : ''}" id="porte"><i class="rayons"></i><span class="cadeau">${fait ? c.e : '🎁'}</span><div class="battant">${n}</div></div>
+    <div class="card monte"><div class="k">${date} · ${titre}</div><h2>Case n°${n}</h2>${corps}<div id="fin"></div></div>`;
   $('case').querySelector('.k').textContent = $('case').querySelector('.k').textContent.replace(/^./, (x) => x.toUpperCase());
 
   if (fait) { fin(n, fait.argent, true); return; }
@@ -181,7 +201,7 @@ function ouvrir(n) {
     $('case').querySelectorAll('.choix button').forEach((b) => b.onclick = () => {
       const i = +b.dataset.i, bon = i === c.ok;
       $('case').querySelectorAll('.choix button').forEach((x) => { x.disabled = true; if (+x.dataset.i === c.ok) x.classList.add('bon'); });
-      if (!bon) b.classList.add('mauvais');
+      if (!bon) { b.classList.add('mauvais'); vibre([30, 40, 30]); }
       gagne(n, !bon);
     });
   } else {
@@ -193,6 +213,7 @@ function ouvrir(n) {
       if (juste(v, c.r)) { gagne(n, false); return; }
       essais++;
       $('rep').classList.remove('faux'); void $('rep').offsetWidth; $('rep').classList.add('faux');
+      vibre([30, 40, 30]);
       toast(essais === 1 ? 'Pas tout à fait… essaie encore !' : 'Toujours pas. Tu peux demander la réponse.');
       $('aide').hidden = false;
     };
@@ -204,10 +225,35 @@ function ouvrir(n) {
 function gagne(n, argent) {
   data.cases[n] = { e: CASES[n - 1].e, ...(argent ? { argent: 1 } : {}) };
   save();
-  $('porte').classList.add('gagne');
-  $('porte').querySelector('.cadeau').textContent = CASES[n - 1].e;
+  const porte = $('porte'), cadeau = porte.querySelector('.cadeau');
+  porte.classList.add('gagne');
+  cadeau.classList.remove('pop'); void cadeau.offsetWidth; cadeau.classList.add('pop');
+  setTimeout(() => { cadeau.textContent = CASES[n - 1].e; }, 180);
+  confettis(porte, argent);
+  vibre(argent ? 20 : [20, 60, 40]);
   fin(n, argent, false);
 }
+
+// Pluie de confettis qui part du cadeau : or, rouge, vert et blanc (argent et blanc si la réponse a été donnée).
+function confettis(el, argent) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = el.getBoundingClientRect(), box = document.createElement('div');
+  box.className = 'confettis';
+  box.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px`;
+  const cols = argent ? ['#d9d9d9', '#ffffff', '#a8b3bd'] : ['#e0b04a', '#ffd23f', '#c8102e', '#1f7a4d', '#ffffff'];
+  let h = '';
+  for (let i = 0; i < (argent ? 28 : 60); i++) {
+    const a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 170;
+    h += `<i style="--x:${(Math.cos(a) * v).toFixed(0)}px;--y:${(Math.sin(a) * v - 80).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg;` +
+      `--d:${(0.9 + Math.random() * 0.7).toFixed(2)}s;background:${cols[i % cols.length]};${i % 3 ? '' : 'border-radius:50%;'}` +
+      `width:${(5 + Math.random() * 5).toFixed(0)}px;height:${(7 + Math.random() * 7).toFixed(0)}px"></i>`;
+  }
+  box.innerHTML = h;
+  document.body.append(box);
+  setTimeout(() => box.remove(), 1800);
+}
+
+const vibre = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
 
 function fin(n, argent, deja) {
   const c = CASES[n - 1];
@@ -219,9 +265,9 @@ function fin(n, argent, deja) {
   }
   const msg = argent ? `La réponse était « ${rep} ». ${c.e} rejoint quand même ton sapin, en argent.`
     : deja ? `Réponse : « ${rep} ». ${c.e} est sur ton sapin.` : `Bravo ! « ${rep} », c'est ça. ${c.e} rejoint ton sapin, en or.`;
-  $('fin').innerHTML = `<div class="bilan${argent ? ' argent' : ''}">${msg}<br><span style="font-weight:400">${c.info}</span></div>
+  $('fin').innerHTML = `<div class="bilan${deja ? '' : ' entre'}${argent ? ' argent' : ''}">${msg}<br><span style="font-weight:400">${c.info}</span></div>
     <div class="suite"><button id="voir">🎄 Voir mon sapin</button></div>`;
-  $('voir').onclick = () => { history.replaceState(null, '', location.pathname + location.search); calendrier(deja ? 0 : n); document.querySelector('.sapin').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  $('voir').onclick = () => { history.replaceState(null, '', location.pathname + location.search); calendrier(deja ? 0 : n); setTimeout(() => document.querySelector('.sapin').scrollIntoView({ behavior: 'smooth', block: 'center' }), deja ? 0 : 250); };
 }
 
 function route() {
