@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calendrier de l'avent · OustaGames</title>
+  <meta name="theme-color" content="#f7f1e3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2a0a12" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../noel.js" data-deco="neige"></script>
+  <style>
+    :root {
+      --bg: #f7f1e3; --ink: #2a1d12; --muted: #7a6a58; --or: #b8892a; --or-vif: #e0b04a; --panel: rgba(122,23,48,.07);
+      --card: #fffaf0; --line: #e6d6bd; --rouge: #b3122e; --sapin: #0f5132;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #2a0a12; --ink: #fff6e6; --muted: #d7bfa9; --or: #f4c95d; --panel: rgba(255,255,255,.07); --card: #fff6e6; }
+    }
+    body { background: var(--bg); color: var(--ink); min-height: 100dvh; }
+    @media (prefers-color-scheme: dark) {
+      body { background: radial-gradient(120% 45% at 50% 0%, #5a1022, transparent 70%) no-repeat, var(--bg); }
+    }
+    [hidden] { display: none !important; }
+    .topbar { border-bottom: 0; }
+    .topbar a, .topbar .icon-btn { color: var(--or); }
+    .topbar h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+    .sub { text-align: center; font-size: .88rem; color: var(--muted); margin: -4px 0 14px; }
+
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 58px; grid-auto-flow: dense; gap: 7px; }
+    .d {
+      position: relative; border: 0; border-radius: 14px; padding: 0; display: grid; place-items: center;
+      font: 700 1.5rem Georgia, serif; color: #f4c95d; background: var(--c);
+      box-shadow: inset 0 0 0 1.5px rgba(244,201,93,.55); perspective: 400px;
+    }
+    .d.w { grid-column: span 2; }
+    .d.t { grid-row: span 2; font-size: 2.2rem; }
+    .d.lock { opacity: .78; }
+    .d.done { background: #fff6e6; color: #5a1022; box-shadow: inset 0 0 0 2px #e0b04a; font-size: 1.7rem; }
+    .d.done.argent { box-shadow: inset 0 0 0 2px #b8b8b8; }
+    .d.done small { position: absolute; top: 5px; left: 8px; font: 800 .7rem -apple-system, sans-serif; }
+    .d.today { box-shadow: 0 0 0 3px #f4c95d, 0 0 22px rgba(244,201,93,.8); animation: lueur 1.6s ease-in-out infinite; }
+    .d.today::after {
+      content: 'À ouvrir'; position: absolute; bottom: 5px; font: 800 .58rem -apple-system, sans-serif;
+      letter-spacing: .06em; text-transform: uppercase; color: #fff6e6;
+    }
+    .d.t.today::after { bottom: 12px; }
+    @keyframes lueur { 50% { box-shadow: 0 0 0 3px #f4c95d, 0 0 34px rgba(244,201,93,1); } }
+    .d.shake { animation: secoue .4s; }
+    @keyframes secoue { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+    /* Battant qui s'ouvre au toucher de la case du jour. */
+    .d .battant {
+      position: absolute; inset: 0; border-radius: inherit; background: var(--c); box-shadow: inset 0 0 0 1.5px #f4c95d;
+      transform-origin: left; animation: ouvre .7s cubic-bezier(.5,0,.3,1) forwards; display: grid; place-items: center;
+    }
+    @keyframes ouvre { to { transform: rotateY(-105deg); } }
+
+    .sapin { margin-top: 16px; padding: 14px; border-radius: 22px; background: var(--panel); display: flex; gap: 14px; align-items: center; }
+    .sapin svg { flex: none; width: 140px; height: 176px; overflow: visible; }
+    .sapin b { display: block; font: 700 1.1rem Georgia, serif; }
+    .sapin p { margin: 4px 0 0; font-size: .82rem; color: var(--muted); line-height: 1.4; }
+    .sapin .etoile { transition: opacity .6s; }
+    .sapin .etoile.on { filter: drop-shadow(0 0 6px #ffd23f); animation: brille 2s ease-in-out infinite; }
+    @keyframes brille { 50% { filter: drop-shadow(0 0 14px #ffd23f); } }
+    .sapin .nouvelle { animation: tombe .6s cubic-bezier(.2,.9,.3,1.3) both; }
+    @keyframes tombe { from { transform: translateY(-30px); opacity: 0; } }
+
+    /* Une case ouverte */
+    .porte {
+      perspective: 700px; height: 160px; position: relative; margin: 4px 0 14px; border-radius: 20px;
+      background: radial-gradient(circle at 50% 45%, #fff6e6, #f4c95d 75%); display: grid; place-items: center; font-size: 4.2rem;
+    }
+    .porte .battant {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 50%; border-radius: 20px 0 0 20px; background: #0f5132;
+      box-shadow: inset 0 0 0 2px #f4c95d; transform-origin: left; transform: rotateY(-62deg);
+      display: grid; place-items: center; font: 700 2.4rem Georgia, serif; color: #f4c95d;
+      animation: entrouvre .8s cubic-bezier(.5,0,.3,1) both;
+    }
+    @keyframes entrouvre { from { transform: rotateY(0); } }
+    .porte .cadeau { transition: transform .5s cubic-bezier(.2,.9,.3,1.4); }
+    .porte.gagne .cadeau { transform: scale(1.15) rotate(-6deg); }
+    .card { background: var(--card); color: #2a0a12; border-radius: 22px; padding: 16px; }
+    .card .k { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--rouge); }
+    .card h2 { margin: 4px 0 8px; font: 700 1.35rem Georgia, serif; }
+    .card p { margin: 0 0 12px; line-height: 1.45; font-size: .98rem; }
+    .card .melange { font: 800 1.6rem -apple-system, sans-serif; letter-spacing: .25em; text-align: center; color: var(--sapin); margin: 6px 0 14px; }
+    .rep { display: flex; gap: 8px; }
+    .rep input {
+      flex: 1; min-width: 0; padding: 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: #2a0a12;
+      font: inherit; font-size: 1rem; -webkit-user-select: text; user-select: text;
+    }
+    .rep button, .choix button, .suite button { border: 0; border-radius: 12px; font-weight: 700; font-size: 1rem; }
+    .rep button { padding: 12px 16px; background: var(--rouge); color: #fff; }
+    .rep.faux input { border-color: var(--rouge); animation: secoue .35s; }
+    .choix { display: grid; gap: 8px; }
+    .choix button { padding: 13px 14px; text-align: left; background: #f3e8d6; color: #2a0a12; }
+    .choix button.bon { background: #0f5132; color: #fff; }
+    .choix button.mauvais { background: #b3122e; color: #fff; opacity: .8; }
+    .aide { display: block; margin: 12px auto 0; border: 0; background: none; color: var(--muted); text-decoration: underline; font-size: .85rem; }
+    .card .aide { color: #8a7560; }
+    .bilan { margin-top: 12px; padding: 12px; border-radius: 14px; background: rgba(15,81,50,.1); color: #0f5132; font-weight: 600; font-size: .9rem; line-height: 1.4; }
+    .bilan.argent { background: rgba(120,120,120,.12); color: #4a4a4a; }
+    .suite { display: grid; gap: 8px; margin-top: 12px; }
+    .suite button { padding: 13px; background: var(--rouge); color: #fff; }
+    .suite button.sec { background: #f3e8d6; color: #2a0a12; }
+    .hors { text-align: center; padding: 40px 16px; color: var(--muted); line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../" id="back" aria-label="Retour">‹</a>
+    <h1>Calendrier de l'avent</h1>
+    <span style="min-width:40px"></span>
+  </header>
+  <main class="page">
+    <section id="cal">
+      <p class="sub" id="sub">Une case par jour, jusqu'au 24 décembre</p>
+      <div class="grid" id="grid"></div>
+      <div class="sapin">
+        <svg id="sapin" viewBox="0 0 120 150" aria-hidden="true"></svg>
+        <div><b id="sapin-t">Mon sapin</b><p id="sapin-p"></p></div>
+      </div>
+    </section>
+    <section id="case" hidden></section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="avent.js"></script>
+</body>
+</html>

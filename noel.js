@@ -1,5 +1,5 @@
-// Habillage de Noël : tuiles enneigées, bonnet sur les titres, et sur les pages qui le demandent
-// (data-deco="neige" sur la balise script) une guirlande lumineuse et de la neige qui tombe derrière le contenu.
+// Habillage de Noël « Sapin et or » : tuiles rouge, vert et or qui se balancent (styles dans style.css),
+// et sur les pages qui le demandent (data-deco="neige" sur la balise script) des paillettes dorées et un peu de neige.
 //
 // Interrupteur général : 'auto' = du 1er décembre au 6 janvier, 'off' = jamais, 'on' = toute l'année.
 // Pour couper l'habillage sans retirer le code, passer NOEL à 'off'.
@@ -32,50 +32,22 @@
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rnd = (a, b) => a + Math.random() * (b - a);
 
-  function neige() {
+  // Paillettes dorées qui scintillent et quelques flocons, derrière le contenu.
+  function go() {
     const box = document.createElement('div');
-    box.className = 'noel-neige';
+    box.className = 'noel-ciel';
     box.setAttribute('aria-hidden', 'true');
-    const n = calme ? 14 : Math.min(40, Math.round(innerWidth / 14));
     let html = '';
-    for (let i = 0; i < n; i++) {
-      const size = rnd(6, 16).toFixed(1);
-      html += `<i style="left:${rnd(0, 100).toFixed(1)}%;--s:${size}px;--o:${rnd(.45, .95).toFixed(2)};` +
-        `--t:${rnd(9, 18).toFixed(1)}s;--dl:-${rnd(0, 18).toFixed(1)}s;--dx:${rnd(-30, 30).toFixed(0)}px;` +
-        (calme ? `top:${rnd(0, 100).toFixed(1)}%;` : '') + `">${size > 11 ? '❄' : ''}</i>`;
+    for (let i = 0; i < 18; i++) {
+      html += `<i class="p" style="left:${rnd(0, 97).toFixed(1)}%;top:${rnd(0, 97).toFixed(1)}%;--s:${rnd(8, 16).toFixed(0)}px;` +
+        `--t:${rnd(2, 4).toFixed(1)}s;--dl:-${rnd(0, 4).toFixed(1)}s"></i>`;
+    }
+    for (let i = 0; i < (calme ? 0 : 16); i++) {
+      html += `<i class="f" style="left:${rnd(0, 100).toFixed(1)}%;--s:${rnd(3, 6).toFixed(1)}px;--o:${rnd(.35, .8).toFixed(2)};` +
+        `--t:${rnd(12, 22).toFixed(1)}s;--dl:-${rnd(0, 22).toFixed(1)}s;--dx:${rnd(-30, 30).toFixed(0)}px"></i>`;
     }
     box.innerHTML = html;
     document.body.prepend(box);
-  }
-
-  function guirlande() {
-    let el = document.querySelector('.noel-guirlande');
-    if (!el) {
-      el = document.createElement('div');
-      el.className = 'noel-guirlande';
-      el.setAttribute('aria-hidden', 'true');
-      document.body.prepend(el);
-    }
-    const w = Math.max(320, document.documentElement.clientWidth);
-    const pas = 38, creux = 15, haut = 3;
-    const couleurs = ['#ff3b3b', '#ffd23f', '#22c55e', '#3b82f6', '#f472b6'];
-    let fil = `M0 ${haut}`, ampoules = '';
-    for (let x = 0, i = 0; x < w + pas; x += pas, i++) {
-      fil += ` Q${x + pas / 2} ${creux * 2 - haut} ${x + pas} ${haut}`;
-      const bx = x + pas / 2, by = creux;
-      ampoules += `<g class="b b${i % 3}" transform="translate(${bx} ${by})">` +
-        `<rect x="-2.5" y="-1" width="5" height="4" rx="1" fill="#6b7280"/>` +
-        `<ellipse cx="0" cy="8" rx="4.6" ry="6.4" fill="${couleurs[i % couleurs.length]}"/>` +
-        `<ellipse cx="-1.4" cy="6" rx="1.2" ry="2.2" fill="#fff" opacity=".55"/></g>`;
-    }
-    el.innerHTML = `<svg width="${w}" height="34" viewBox="0 0 ${w} 34"><path d="${fil}" fill="none" stroke="var(--noel-fil)" stroke-width="1.6"/>${ampoules}</svg>`;
-  }
-
-  function go() {
-    neige();
-    guirlande();
-    let t;
-    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(guirlande, 150); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
   else go();

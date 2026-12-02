@@ -43,6 +43,7 @@
     .c .deco { position: absolute; right: -14px; bottom: -20px; font-size: 6rem; opacity: .2; transform: rotate(-12deg); pointer-events: none; }
     .c > * { position: relative; }
     .c > .deco { position: absolute; }
+    .c[hidden] { display: none; }
     .wide { grid-column: span 2; }
     .tall { grid-row: span 2; }
     .row { flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; min-height: 96px; }
@@ -62,6 +63,47 @@
     .tiles i.close { background: #facc15; border-radius: 50%; color: #1a1a1a; }
     .noel-switch button { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; padding: 6px; }
     .tip { margin: 22px 8px 0; font-size: .82rem; opacity: .6; text-align: center; }
+
+    /* Noël « Sapin et or » (voir noel.js) : fond sapin ou crème, tuiles rouge, vert et or qui se balancent. */
+    .noel { --home-bg: #f7f1e3; --ink: #2a1d12; --plain: #f6efe0; --soft: #efe3c8; --cards: #1b2a4a; }
+    @media (prefers-color-scheme: dark) { .noel { --home-bg: #0d2419; --ink: #f6efe0; --plain: #f6efe0; --soft: #efe3c8; --cards: #1b2a4a; } }
+    .noel body { background: radial-gradient(120% 40% at 50% 0%, color-mix(in srgb, var(--home-bg) 70%, #fff8e0), transparent 70%) no-repeat, var(--home-bg); }
+    @media (prefers-color-scheme: dark) { .noel body { background: radial-gradient(120% 40% at 50% 0%, #1d4a33, transparent 70%) no-repeat, var(--home-bg); } }
+    .noel .top h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -.5px; }
+    .noel .top h1 em { font-style: italic; color: #e0b04a; }
+    .noel .noel-compte { color: #b8892a; }
+    @media (prefers-color-scheme: dark) { .noel .noel-compte { color: #e0b04a; } }
+    .noel .c {
+      box-shadow: inset 0 0 0 1.5px rgba(224,176,74,.6), 0 6px 18px rgba(0,0,0,.22); transform-origin: 50% -40px;
+      animation: pop .45s cubic-bezier(.2,.9,.3,1.2) both, noelBalance 5s ease-in-out .5s infinite;
+    }
+    .noel .c:nth-child(2n) { animation-delay: 0s, -2.5s; }
+    .noel .c:nth-child(3n) { animation-duration: .45s, 6s; }
+    .noel .c::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 10px, transparent 10px 20px); }
+    .noel .c h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+    .noel .c .e { display: inline-block; animation: noelFlotte 3s ease-in-out infinite; }
+    .noel .c:nth-child(2n) .e { animation-delay: -1.5s; }
+    .noel .tag { background: #2a1d12; color: #e0b04a; }
+    .noel .sutom { --bgc: #c8102e !important; }
+    .noel .sutom .tag, .noel .sutom .play { color: #c8102e !important; }
+    .noel .tiles i.good { background: #1f7a4d; }
+    .noel a[href="quiz/"] { --bgc: #e0b04a !important; --fg: #2a1d12 !important; }
+    .noel a[href="sens/"] { --bgc: #7a1730 !important; }
+    .noel a[href="geo/"] { --bgc: #1f7a4d !important; }
+    .noel a[href="revue/"] { --bgc: #f6efe0 !important; --fg: #2a1d12 !important; }
+    .noel a[href="frontieres/"] { --bgc: #1b2a4a !important; --fg: #fff !important; }
+    .noel a[href="couleurs/"] { --bgc: #b5651d !important; --fg: #fff !important; }
+    .noel a[href="elections/"] { --bgc: #134e3a !important; --fg: #fff !important; }
+    .avent { --bgc: #134e3a; }
+    .avent .doors { display: flex; gap: 5px; margin-top: 10px; flex-wrap: wrap; }
+    .avent .doors i {
+      width: 30px; height: 36px; border-radius: 7px; display: grid; place-items: center; font-style: normal;
+      font: 700 .85rem Georgia, serif; background: #7a1730; color: #e0b04a; box-shadow: inset 0 0 0 1.5px #e0b04a;
+    }
+    .avent .doors i.ok { background: #e0b04a; color: #7a1730; font-size: 1rem; }
+    .avent .doors i.today { outline: 2px dashed #e0b04a; outline-offset: 2px; animation: noelLueur 1.6s ease-in-out infinite; }
+    @keyframes noelLueur { 50% { box-shadow: inset 0 0 0 1.5px #e0b04a, 0 0 14px #e0b04a; } }
+    @media (prefers-reduced-motion: reduce) { .noel .c, .noel .c .e, .avent .doors i.today { animation: none; } }
     @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.97); } }
     @media (prefers-reduced-motion: reduce) { .c { animation: none; } }
   </style>
@@ -69,7 +111,7 @@
 <body>
   <main class="home">
     <header class="top">
-      <h1 class="noel-bonnet">Ousta<em>Games</em></h1>
+      <h1>Ousta<em>Games</em></h1>
       <div class="date" id="date"></div>
     </header>
     <nav class="bento">
@@ -77,6 +119,11 @@
         <span class="tag" id="sutom-tag" style="background:#fff;color:#2154d6">Mot du jour</span>
         <span class="play" aria-hidden="true">▶</span>
         <div><h2>SUTOM</h2><p id="sutom-sub">Trouve le mot en 6 essais, la première lettre est donnée.</p><div class="tiles" id="sutom-tiles"></div></div>
+      </a>
+      <a class="c wide avent" href="avent/" id="avent-tile" hidden>
+        <span class="tag" id="avent-tag">Nouveau</span>
+        <div><h2>Calendrier de l'avent</h2><p id="avent-sub">Une surprise par jour jusqu'au 24 décembre.</p><div class="doors" id="avent-doors"></div></div>
+        <span class="deco" aria-hidden="true">🎄</span>
       </a>
       <a class="c tall" href="quiz/" style="--bgc:#ffd23f;--fg:#1a1a1a">
         <div class="e">🧠</div>
@@ -122,7 +169,7 @@
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 
     // Petite entrée en cascade des tuiles.
-    document.querySelectorAll('.c').forEach((c, i) => { c.style.animationDelay = (i * 40) + 'ms'; });
+    document.querySelectorAll('.c').forEach((c, i) => { c.style.animationDelay = (i * 40) + 'ms' + (window.NOEL && NOEL.actif ? `, -${(i * 1.3) % 5}s` : ''); });
 
     const now = new Date();
     const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -179,6 +226,22 @@
         : guesses.length ? `${guesses.length} essai${guesses.length > 1 ? 's' : ''} joué${guesses.length > 1 ? 's' : ''}, il t'en reste ${6 - guesses.length}.`
         : `${answer.length} lettres, ça commence par ${answer[0]}.`;
     } catch {}
+
+
+    // Calendrier de l'avent : tuile visible pendant la saison de Noël, avec les cases déjà ouvertes.
+    if (window.NOEL && NOEL.saison) {
+      const tile = document.getElementById('avent-tile');
+      tile.hidden = false;
+      const av = read('ousta.avent'), ok = (av.annee === (now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear()) && av.cases) || {};
+      const jour = now.getMonth() === 11 ? Math.min(now.getDate(), 24) : 24;
+      const faites = Object.keys(ok).length, aOuvrir = !ok[jour] && now.getMonth() === 11 && now.getDate() <= 24;
+      document.getElementById('avent-tag').textContent = aOuvrir ? `Case n°${jour} à ouvrir` : faites === 24 ? 'Complet ✓' : `${faites}/24 cases`;
+      document.getElementById('avent-sub').textContent = faites ? `${faites} décoration${faites > 1 ? 's' : ''} sur ton sapin. Une surprise par jour jusqu'au 24.` : 'Une surprise par jour jusqu\'au 24 décembre.';
+      const debut = Math.max(1, Math.min(jour - 3, 17));
+      let h = '';
+      for (let n = debut; n < debut + 8; n++) h += `<i class="${ok[n] ? 'ok' : ''}${n === jour && aOuvrir ? ' today' : ''}">${ok[n] ? ok[n].e || '★' : n}</i>`;
+      document.getElementById('avent-doors').innerHTML = h;
+    }
 
     // Quiz de l'actu : score du jour s'il a été joué.
     const q = read('ousta.quiz')[iso];

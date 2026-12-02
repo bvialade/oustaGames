@@ -1,6 +1,6 @@
 // Garde les fichiers en cache pour jouer hors connexion.
 // Les fichiers sont toujours redemandés au réseau d'abord, donc les mises à jour arrivent seules.
-const VERSION = 'v27';
+const VERSION = 'v28';
 const CORE = [
   './', 'index.html', 'style.css', 'stats.js', 'noel.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/apple-touch-icon.png',
@@ -21,6 +21,7 @@ const CORE = [
   'elections/', 'elections/index.html', 'elections/jeu.js', 'elections/data.js',
   'couleurs/', 'couleurs/index.html', 'couleurs/palette.js', 'couleurs/data.js',
   'cartes/freecell.js', 'cartes/dame.js', 'cartes/app.js',
+  'avent/', 'avent/index.html', 'avent/avent.js',
   'pousse/', 'pousse/index.html', 'pousse/pousse.css', 'pousse/physique.js', 'pousse/jeu.js',
 ];
 
