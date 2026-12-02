@@ -190,3 +190,61 @@ dialog h2 { margin-top: 0; }
 .st-row em { font-style: normal; font-weight: 800; font-size: .85rem; padding: 5px 10px; border-radius: 99px; background: var(--bgc); color: var(--fg); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .st-sheet[open], .st-tile, .st-bt i, .st-ct i { animation: none; } }
 .st-bv small { font-weight: 600; color: var(--st-muted); }
+
+/* ===== Habillage de Noël (noel.js ajoute .noel sur <html> du 1er décembre au 6 janvier) ===== */
+:root { --noel-flocon: #9db8d6; --noel-fil: #4b5563; --noel-neige: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --noel-flocon: #ffffff; --noel-fil: #9ca3af; } }
+.noel-sombre { --noel-flocon: #ffffff; --noel-fil: #9ca3af; }
+
+/* Neige qui tombe, derrière le contenu pour ne rien gêner à la lecture. */
+.noel-neige { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.noel-neige i {
+  position: absolute; top: -24px; width: var(--s); height: var(--s); border-radius: 50%;
+  background: var(--noel-flocon); opacity: var(--o); color: var(--noel-flocon);
+  font-style: normal; font-size: calc(var(--s) * 1.25); line-height: var(--s); text-align: center;
+  animation: noelChute var(--t) linear var(--dl) infinite;
+}
+.noel-neige i:not(:empty) { background: none; }
+@keyframes noelChute {
+  0% { transform: translate(0, 0) rotate(0); }
+  50% { transform: translate(var(--dx), 55vh) rotate(180deg); }
+  100% { transform: translate(0, calc(100vh + 40px)) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) { .noel-neige i { animation: none; } }
+
+/* Guirlande lumineuse en haut de page. */
+.noel-guirlande {
+  position: absolute; top: env(safe-area-inset-top); left: 0; right: 0; height: 34px; overflow: hidden;
+  z-index: 5; pointer-events: none;
+}
+.noel-guirlande svg { display: block; }
+.noel-guirlande .b { animation: noelBrille 2.4s ease-in-out infinite; }
+.noel-guirlande .b1 { animation-delay: -.8s; }
+.noel-guirlande .b2 { animation-delay: -1.6s; }
+@keyframes noelBrille { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .noel-guirlande .b { animation: none; } }
+
+/* Bonnet de Père Noël posé sur la première lettre des titres. */
+.noel .topbar h1::before, .noel .noel-bonnet::before {
+  content: ''; display: inline-block; width: .95em; height: .8em; margin: 0 -.42em 0 -.3em;
+  vertical-align: .55em; transform: rotate(-24deg); position: relative; z-index: 1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'%3E%3Cpath d='M8 38C12 20 26 6 44 8c8 1 11 9 9 18-3-5-8-8-13-6-6 3-9 11-9 18z' fill='%23e11d2e'/%3E%3Cpath d='M44 8c8 1 11 9 9 18-1-6-5-10-10-11z' fill='%23b0101f'/%3E%3Crect x='3' y='34' width='34' height='12' rx='6' fill='%23fff'/%3E%3Ccircle cx='53' cy='29' r='6' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.25));
+}
+
+/* Tuiles des menus coiffées de neige. */
+.noel .bento-tile::before, .noel .bento > .c::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 16px; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(circle at 8% -2px, var(--noel-neige) 9px, transparent 9.5px),
+    radial-gradient(circle at 24% -4px, var(--noel-neige) 11px, transparent 11.5px),
+    radial-gradient(circle at 42% -3px, var(--noel-neige) 9px, transparent 9.5px),
+    radial-gradient(circle at 60% -5px, var(--noel-neige) 12px, transparent 12.5px),
+    radial-gradient(circle at 79% -3px, var(--noel-neige) 10px, transparent 10.5px),
+    radial-gradient(circle at 95% -2px, var(--noel-neige) 9px, transparent 9.5px),
+    linear-gradient(var(--noel-neige), var(--noel-neige)) top / 100% 4px no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.14));
+}
+.noel .bento-tile > :not(.bt-deco) { position: relative; }
+/* Laisse la place à la guirlande au-dessus des boutons de la barre du haut. */
+.noel-deco .topbar { padding-top: 26px; }

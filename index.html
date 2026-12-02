@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="style.css">
+  <script src="noel.js" data-deco="neige"></script>
   <style>
     :root { --home-bg: #f4f1ea; --ink: #1a1a1a; --plain: #ffffff; --soft: #e3ddd0; --cards: #1a1a1a; }
     @media (prefers-color-scheme: dark) {
@@ -23,8 +24,11 @@
     .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 10px 4px 16px; }
     .top h1 { margin: 0; font-size: 2.1rem; font-weight: 900; letter-spacing: -1px; line-height: 1; }
     .top h1 em { font-style: normal; color: #ff5a36; }
-    .top .date { font-size: .85rem; font-weight: 600; opacity: .6; text-align: right; }
+    .top .date { font-size: .85rem; font-weight: 600; color: color-mix(in srgb, var(--ink) 60%, transparent); text-align: right; }
     .top .date::first-letter { text-transform: uppercase; }
+    .noel-compte { margin-top: 3px; font-weight: 800; color: #d62839; white-space: nowrap; }
+    .top h1 { white-space: nowrap; }
+    @media (prefers-color-scheme: dark) { .noel-compte { color: #ff6b6b; } }
     .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .c {
       position: relative; overflow: hidden; min-height: 132px; padding: 16px; border-radius: 24px;
@@ -56,6 +60,7 @@
     }
     .tiles i.good { background: #ef4444; }
     .tiles i.close { background: #facc15; border-radius: 50%; color: #1a1a1a; }
+    .noel-switch button { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; padding: 6px; }
     .tip { margin: 22px 8px 0; font-size: .82rem; opacity: .6; text-align: center; }
     @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.97); } }
     @media (prefers-reduced-motion: reduce) { .c { animation: none; } }
@@ -64,7 +69,7 @@
 <body>
   <main class="home">
     <header class="top">
-      <h1>Ousta<em>Games</em></h1>
+      <h1 class="noel-bonnet">Ousta<em>Games</em></h1>
       <div class="date" id="date"></div>
     </header>
     <nav class="bento">
@@ -106,6 +111,7 @@
       </a>
       -->
     </nav>
+    <p class="tip noel-switch" id="noel-switch" hidden><button type="button" id="noel-btn"></button></p>
     <p class="tip" id="tip">Sur iPhone : bouton Partager puis « Sur l'écran d'accueil » pour l'installer.</p>
   </main>
   <script src="mot/words.js"></script>
@@ -122,6 +128,29 @@
     const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     const read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
     document.getElementById('date').textContent = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+
+    // Noël : compte à rebours sous la date, et un lien pour couper ou remettre l'habillage (voir noel.js).
+    if (window.NOEL && window.NOEL.saison) {
+      const reste = Math.round((new Date(now.getFullYear(), 11, 25) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+      if (NOEL.actif && now.getMonth() === 11) {
+        const el = document.createElement('div');
+        el.className = 'noel-compte';
+        el.textContent = reste > 1 ? `🎄 Noël dans ${reste} jours` : reste === 1 ? '🎄 C\'est demain !' : reste === 0 ? '🎁 Joyeux Noël !' : '✨ Bonnes fêtes !';
+        document.getElementById('date').append(el);
+      } else if (NOEL.actif) {
+        const el = document.createElement('div');
+        el.className = 'noel-compte';
+        el.textContent = '✨ Bonne année !';
+        document.getElementById('date').append(el);
+      }
+      const sw = document.getElementById('noel-switch'), btn = document.getElementById('noel-btn');
+      sw.hidden = false;
+      btn.textContent = NOEL.actif ? '❄️ Enlever la déco de Noël' : '🎄 Remettre la déco de Noël';
+      btn.onclick = () => {
+        try { if (NOEL.actif) localStorage.setItem('ousta.noel', 'off'); else localStorage.removeItem('ousta.noel'); } catch {}
+        location.reload();
+      };
+    }
 
     // SUTOM : même calcul du mot du jour que mot/mot.js.
     try {
