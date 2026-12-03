@@ -105,12 +105,10 @@
     @keyframes noelLueur { 50% { box-shadow: inset 0 0 0 1.5px #e0b04a, 0 0 14px #e0b04a; } }
     @media (prefers-reduced-motion: reduce) { .noel .c, .noel .c .e, .avent .doors i.today { animation: none; } }
     .pal .pastilles { display: flex; gap: 7px; margin-top: 10px; }
-    .pal .pastilles i { width: 16px; height: 16px; border-radius: 50%; background: var(--c); animation: palSaut 2.4s ease-in-out infinite; }
+    .pal .pastilles i { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--c) 30%); box-shadow: 0 0 12px var(--c); animation: palSaut 2.4s ease-in-out infinite; }
     .pal .pastilles i:nth-child(2) { animation-delay: .15s; } .pal .pastilles i:nth-child(3) { animation-delay: .3s; }
     .pal .pastilles i:nth-child(4) { animation-delay: .45s; } .pal .pastilles i:nth-child(5) { animation-delay: .6s; }
     @keyframes palSaut { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-6px); } }
-    @media (prefers-color-scheme: dark) { .pal { --bgc: #33313f !important; } }
-    .noel .pal { --bgc: #2a1d12 !important; }
     .noel .pal .tag { color: #2a1d12 !important; background: #e0b04a !important; }
     @media (prefers-reduced-motion: reduce) { .pal .pastilles i { animation: none; } }
     @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.97); } }
@@ -161,10 +159,10 @@
       <a class="c" href="elections/" style="--bgc:var(--soft);--fg:var(--ink)">
         <div class="e">🗳️</div><div><h2>Isoloir 2027</h2><p>De quel candidat es-tu proche ?</p></div>
       </a>
-      <a class="c wide pal" href="points/" style="--bgc:#1a1a1a">
+      <a class="c wide pal" href="points/" style="--bgc:linear-gradient(135deg,#2a1d5c,#0d0b1a)">
         <span class="tag" id="points-tag" style="background:#fff;color:#1a1a1a">Nouveau</span>
         <div><h2>Point à la ligne</h2><p id="points-sub">Relie les pastilles, ferme des boucles. 30 niveaux et un défi par jour.</p>
-          <div class="pastilles"><i style="--c:#ff5a36"></i><i style="--c:#2154d6"></i><i style="--c:#ffbf1f"></i><i style="--c:#0f9d6b"></i><i style="--c:#9b6bff"></i></div></div>
+          <div class="pastilles"><i style="--c:#ff6b4a"></i><i style="--c:#4d7cff"></i><i style="--c:#ffd23f"></i><i style="--c:#2fd39a"></i><i style="--c:#b18cff"></i></div></div>
       </a>
       <!-- Pousse-pièces (pousse/) masqué pour l'instant à la demande de Bastien : remettre le lien pour le réafficher.
       <a class="c" href="pousse/" style="--bgc:#f59e0b">
