@@ -1,6 +1,6 @@
 // Niveaux de Point à la ligne (dessinés pour le site).
 // plan : '.' case, ' ' trou, '*' givre, '#' givre épais (2 couches), 'o' caillou.
-// buts : nombre de pastilles à retirer par couleur (0 corail, 1 bleu, 2 soleil, 3 menthe, 4 lilas),
+// buts : nombre de pastilles à retirer par couleur (0 orange ▲, 1 bleu ■, 2 jaune ◎, 3 ciel ◆, 4 perle ★),
 //        givre : couches à casser, r : cailloux à briser ('tout' = tous ceux du plan).
 // coups : réglés avec outils/test_points.js (un joueur automatique joue chaque niveau quelques centaines de fois).
 const NIVEAUX = [

@@ -1,9 +1,34 @@
 // Point à la ligne : menu, rendu du plateau sur un canvas, glisser du doigt, sons, sauvegarde et statistiques.
 // Les règles sont dans moteur.js, les niveaux dans niveaux.js.
 const $ = (id) => document.getElementById(id);
-const COUL = ['#ff6b4a', '#4d7cff', '#ffd23f', '#2fd39a', '#b18cff'];
-const NOMS = ['corail', 'bleu', 'soleil', 'menthe', 'lilas'];
-const EMOJI = ['🟠', '🔵', '🟡', '🟢', '🟣'];
+// Couleurs choisies pour rester distinctes en cas de daltonisme (palette inspirée d'Okabe et Ito),
+// et chacune a son symbole : on peut jouer à la forme seule.
+const COUL = ['#ff5a1f', '#2f6bff', '#ffe14a', '#5cc8ff', '#f4f2ff'];
+const NOMS = ['orange', 'bleu', 'jaune', 'ciel', 'perle'];
+const SYMB = ['triangle', 'carre', 'rond', 'losange', 'etoile'];
+const ENCRE = ['#3a1200', '#ffffff', '#4a3a00', '#06334a', '#2a2540'];
+
+// Dessine le symbole d'une couleur, centré en (m, m), dans un rayon r.
+function symbole(x, i, m, n, r) {
+  x.beginPath();
+  const t = SYMB[i];
+  if (t === 'triangle') { x.moveTo(m, n - r); x.lineTo(m + r * 0.95, n + r * 0.7); x.lineTo(m - r * 0.95, n + r * 0.7); x.closePath(); }
+  else if (t === 'carre') { const a = r * 0.78; x.rect(m - a, n - a, 2 * a, 2 * a); }
+  else if (t === 'rond') { x.arc(m, n, r * 0.85, 0, 7); x.moveTo(m + r * 0.4, n); x.arc(m, n, r * 0.4, 0, 7, true); }
+  else if (t === 'losange') { x.moveTo(m, n - r * 1.05); x.lineTo(m + r * 0.8, n); x.lineTo(m, n + r * 1.05); x.lineTo(m - r * 0.8, n); x.closePath(); }
+  else for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, q = k % 2 ? r * 0.45 : r * 1.05; x[k ? 'lineTo' : 'moveTo'](m + Math.cos(a) * q, n + Math.sin(a) * q); }
+  x.fillStyle = ENCRE[i]; x.fill('evenodd');
+}
+// Petite image pour les objectifs et la tuile d'accueil.
+function iconePng(i) {
+  const c = document.createElement('canvas'); c.width = c.height = 48;
+  const x = c.getContext('2d');
+  x.fillStyle = COUL[i]; x.beginPath(); x.arc(24, 24, 23, 0, 7); x.fill();
+  symbole(x, i, 24, 24, 11);
+  return c.toDataURL();
+}
+const ICONES = COUL.map((_, i) => iconePng(i));
+const EMOJI = ['🔺', '🟦', '🟡', '🔷', '⭐'];
 const CLE = 'ousta.points';
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasard = (a, b) => a + Math.random() * (b - a);
@@ -138,7 +163,9 @@ function heros() {
       x.globalAlpha = Math.max(0, a);
       x.shadowColor = COUL[p.c]; x.shadowBlur = 18;
       x.fillStyle = COUL[p.c]; x.beginPath(); x.arc(p.x, p.y, Math.max(0, rad), 0, 7); x.fill();
-      x.shadowBlur = 0; x.globalAlpha = 1;
+      x.shadowBlur = 0;
+      if (rad > 3) symbole(x, p.c, p.x, p.y, rad * 0.5);
+      x.globalAlpha = 1;
     });
   };
   anim(calme ? t0 + 1000 : t0);
@@ -202,7 +229,7 @@ function lancer(mode) {
 function arreter() { if (raf) cancelAnimationFrame(raf); raf = 0; partie = null; }
 
 // Une image par couleur, dessinée une fois : halo, corps en dégradé, reflet. Plus rapide que de tout redessiner.
-function sprite(c) {
+function sprite(c, i) {
   const S = Math.ceil(cs * dpr), o = document.createElement('canvas');
   o.width = o.height = S;
   const x = o.getContext('2d'), m = S / 2, r = S * 0.22;
@@ -210,15 +237,19 @@ function sprite(c) {
   halo.addColorStop(0, c + '66'); halo.addColorStop(1, c + '00');
   x.fillStyle = halo; x.fillRect(0, 0, S, S);
   const corps = x.createRadialGradient(m - r * 0.35, m - r * 0.4, r * 0.1, m, m, r * 1.05);
-  corps.addColorStop(0, '#ffffff'); corps.addColorStop(0.2, c); corps.addColorStop(1, ombre(c, 0.55));
+  corps.addColorStop(0, ombre(c, 1.25)); corps.addColorStop(0.35, c); corps.addColorStop(1, ombre(c, 0.8));
   x.fillStyle = corps; x.beginPath(); x.arc(m, m, r, 0, 7); x.fill();
   x.fillStyle = 'rgba(255,255,255,.5)';
   x.beginPath(); x.ellipse(m - r * 0.32, m - r * 0.42, r * 0.32, r * 0.17, -0.6, 0, 7); x.fill();
+  // Contour net et symbole, pour distinguer les couleurs sans compter sur la teinte.
+  x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = Math.max(1.5, S * 0.018); x.beginPath(); x.arc(m, m, r, 0, 7); x.stroke();
+  symbole(x, i, m, m + r * 0.04, r * 0.5);
   return o;
 }
 function ombre(hex, k) {
   const n = parseInt(hex.slice(1), 16);
-  return `rgb(${(((n >> 16) & 255) * k) | 0},${(((n >> 8) & 255) * k) | 0},${((n & 255) * k) | 0})`;
+  const f = (v) => Math.min(255, (v * k) | 0);
+  return `rgb(${f((n >> 16) & 255)},${f((n >> 8) & 255)},${f(n & 255)})`;
 }
 
 function taille() {
@@ -231,7 +262,7 @@ function taille() {
   cv.width = (cs * s.w + 2 * B) * dpr; cv.height = (cs * s.h + 2 * B) * dpr;
   cv.style.width = cs * s.w + 2 * B + 'px'; cv.style.height = cs * s.h + 2 * B + 'px';
   $('cadre').style.width = cv.style.width;
-  sprites = COUL.map(sprite);
+  sprites = COUL.map((c, i) => sprite(c, i));
 }
 addEventListener('resize', () => { taille(); if (!$('menu').hidden) heros(); });
 
@@ -254,7 +285,7 @@ function hud(bump) {
   let h = '';
   for (const k in init) {
     const v = b[k];
-    const ic = k === 'givre' ? '<i class="givre"></i>' : k === 'r' ? '<i class="roc"></i>' : `<i style="--c:${COUL[k]}"></i>`;
+    const ic = k === 'givre' ? '<i class="givre"></i>' : k === 'r' ? '<i class="roc"></i>' : `<i class="pa" style="--c:${COUL[k]};background-image:url(${ICONES[k]})"></i>`;
     h += `<div class="but verre${v <= 0 ? ' ok' : ''}${bump && bump.has(k) ? ' bump' : ''}" data-k="${k}">${ic}<span>${Math.max(0, v)}</span></div>`;
   }
   $('buts').innerHTML = h;
