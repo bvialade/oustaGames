@@ -44,6 +44,13 @@
     .c > * { position: relative; }
     .c > .deco { position: absolute; }
     .c[hidden] { display: none; }
+    .pharaon { min-height: 150px; padding-bottom: 30px; }
+    .pharaon h2 { font-style: italic; font-size: 1.5rem; letter-spacing: .04em; text-shadow: 2px 2px 0 #ff3d9a, -1px -1px 0 #38e1ff; }
+    .pharaon::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18px;
+      background: repeating-linear-gradient(90deg, #5a1f10 0 2px, transparent 2px 30px), linear-gradient(180deg, #e2672f, #c2451e); border-top: 2px solid #ffb48a; }
+    .ecrans { position: absolute; right: 0; top: -34px; display: flex; gap: 5px; }
+    .ecrans i { width: 40px; height: 32px; border: 4px solid #d9d2bf; border-bottom-width: 7px; border-radius: 8px; background: radial-gradient(ellipse, #2a5cff, #0b2a8a);
+      display: grid; place-items: center; font-style: normal; font-weight: 900; color: #ffd60a; font-family: "Courier New", monospace; }
     .wide { grid-column: span 2; }
     .tall { grid-row: span 2; }
     .row { flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; min-height: 96px; }
@@ -131,6 +138,11 @@
         <span class="tag" id="avent-tag">Nouveau</span>
         <div><h2>Calendrier de l'avent</h2><p id="avent-sub">Une surprise par jour jusqu'au 24 décembre.</p><div class="doors" id="avent-doors"></div></div>
         <span class="deco" aria-hidden="true">🎄</span>
+      </a>
+      <a class="c wide pharaon" href="pharaon/" style="--bgc:linear-gradient(180deg,#171a4a,#0a0c2a)">
+        <span class="tag" style="background:#ffd60a;color:#111">Nouveau</span>
+        <div><h2>Pharaon</h2><p>Le mot caché derrière les écrans. Une émission par jour.</p>
+          <div class="ecrans"><i>?</i><i>?</i><i>★</i></div></div>
       </a>
       <a class="c tall" href="quiz/" style="--bgc:#ffd23f;--fg:#1a1a1a">
         <div class="e">🧠</div>
