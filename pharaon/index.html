@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Pharaon · OustaGames</title>
+  <meta name="theme-color" content="#0a0c2a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../noel.js"></script>
+  <style>
+    /* Plateau télé années 90 : mur de briques, écrans cathodiques, logo chromé, motifs Memphis. */
+    :root {
+      color-scheme: dark;
+      --nuit: #0a0c2a; --nuit2: #171a4a; --brique: #c2451e; --brique2: #e2672f; --joint: #5a1f10;
+      --jaune: #ffd60a; --cyan: #38e1ff; --rose: #ff3d9a; --ecran: #0b2a8a; --doux: #c9cdf5;
+    }
+    html, body { background: var(--nuit); }
+    body {
+      color: #fff; min-height: 100dvh; overflow-x: hidden;
+      background: radial-gradient(ellipse at 50% -10%, rgba(56,225,255,.3), transparent 55%),
+        radial-gradient(ellipse at 0% 30%, rgba(255,61,154,.22), transparent 45%),
+        linear-gradient(180deg, var(--nuit2), var(--nuit) 60%) fixed;
+    }
+    [hidden] { display: none !important; }
+    .mur {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 170px; z-index: 0; pointer-events: none; opacity: .85;
+      background:
+        repeating-linear-gradient(0deg, var(--joint) 0 3px, transparent 3px 26px),
+        repeating-linear-gradient(90deg, var(--joint) 0 3px, transparent 3px 58px) 0 0/58px 52px,
+        repeating-linear-gradient(90deg, var(--joint) 0 3px, transparent 3px 58px) 29px 26px/58px 52px,
+        linear-gradient(180deg, var(--brique2), var(--brique));
+      -webkit-mask: linear-gradient(180deg, transparent, #000 45%); mask: linear-gradient(180deg, transparent, #000 45%);
+    }
+    body.en-jeu .mur { height: 110px; opacity: .55; }
+    main { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 0 16px 40px; }
+
+    .haut { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0 4px; }
+    .haut a, .haut button {
+      width: 40px; height: 40px; border-radius: 12px; border: 0; background: rgba(255,255,255,.1); color: #fff;
+      display: grid; place-items: center; font-size: 1.1rem; text-decoration: none; flex: none;
+    }
+    .logo {
+      font-weight: 900; font-size: 1.3rem; letter-spacing: .08em; font-style: italic; margin: 0; position: relative;
+      background: linear-gradient(180deg, #fff 0%, #c9d3ff 45%, #6b78c9 50%, #fff 80%); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(2px 2px 0 var(--rose)) drop-shadow(-1px -1px 0 var(--cyan));
+    }
+
+    /* Télé cathodique */
+    .tv { position: relative; background: linear-gradient(160deg, #ece6d4, #b9b19c); border-radius: 12px; padding: 6px 6px 13px;
+      box-shadow: 0 5px 0 #7d7563, 0 9px 16px rgba(0,0,0,.5); }
+    .tv::after { content: ''; position: absolute; right: 9px; bottom: 4px; width: 5px; height: 5px; border-radius: 50%; background: #2f2; box-shadow: -10px 0 0 #555, -18px 0 0 #555; }
+    .sc {
+      position: relative; border-radius: 18%/26%; overflow: hidden; height: 100%; display: grid; place-items: center; text-align: center; padding: 0 4px;
+      background: radial-gradient(ellipse at 50% 45%, #2a5cff, var(--ecran) 70%, #031046);
+      font-family: "Courier New", ui-monospace, monospace; font-weight: 900; color: var(--jaune); text-shadow: 0 0 6px rgba(255,214,10,.7);
+      letter-spacing: .03em; line-height: 1.05; overflow-wrap: anywhere;
+    }
+    .sc::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); pointer-events: none; }
+    .sc::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.28), transparent 40%); pointer-events: none; }
+    .sc.neige { background: #333; color: #fff; text-shadow: 0 0 4px #000; }
+    .sc.neige::before { background: repeating-radial-gradient(circle at 17% 32%, #888 0 1px, #222 1px 2px, #bbb 2px 3px); opacity: .9; animation: grain .25s steps(3) infinite; }
+    @keyframes grain { 33% { transform: translate(2px, -1px); } 66% { transform: translate(-1px, 2px); } }
+    .sc.ok { background: radial-gradient(ellipse, #fff7c2, var(--jaune) 70%, #c99a00); color: #111; text-shadow: none; }
+    .sc.ko { background: repeating-linear-gradient(45deg, #3a3a3a 0 8px, #262626 8px 16px); color: #ddd; text-shadow: none; }
+    .sc.ok::before, .sc.ko::before { opacity: .4; }
+    .sc small { display: block; font-size: .62em; opacity: .85; }
+    .sc span { position: relative; z-index: 1; }
+    .allume .sc { animation: allume .45s ease-out; }
+    @keyframes allume { 0% { clip-path: inset(49% 0 49% 0); filter: brightness(3); } 40% { clip-path: inset(30% 0 30% 0); } 100% { clip-path: inset(0); filter: none; } }
+    .vise { box-shadow: 0 0 0 3px var(--cyan), 0 0 22px var(--cyan), 0 5px 0 #7d7563; }
+
+    /* Accueil */
+    .pyr { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 14px; }
+    .rang { display: flex; gap: 9px; justify-content: center; }
+    .pyr .tv { width: 78px; height: 66px; }
+    .pyr .sc { font-size: 1.4rem; }
+    .socle { height: 26px; margin: -2px -16px 0; border-top: 3px solid #fff3a6;
+      background: repeating-linear-gradient(90deg, var(--joint) 0 3px, transparent 3px 40px), linear-gradient(180deg, var(--jaune), #e0a800); }
+    .titre { text-align: center; font-size: 3.4rem; line-height: .95; margin: 20px 0 6px; font-weight: 900; font-style: italic;
+      background: linear-gradient(180deg, #fff 0%, #dfe6ff 46%, #5c6bd1 50%, #b8c3ff 70%, #fff 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(3px 3px 0 var(--rose)) drop-shadow(-2px -2px 0 var(--cyan)) drop-shadow(0 8px 12px rgba(0,0,0,.6)); }
+    .slogan { text-align: center; font-size: .92rem; color: var(--doux); margin: 0 14px 18px; }
+    .boutons { display: grid; gap: 10px; }
+    .bt { border: 0; border-radius: 16px; padding: 14px 16px; font-weight: 900; font-size: 1.05rem; display: flex; align-items: center; gap: 12px; text-align: left; color: #111; width: 100%;
+      box-shadow: 0 5px 0 rgba(0,0,0,.45); }
+    .bt:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.45); }
+    .bt small { display: block; font-weight: 600; font-size: .78rem; opacity: .75; }
+    .bt i { font-style: normal; font-size: 1.5rem; width: 32px; text-align: center; flex: none; }
+    .b1 { background: var(--jaune); } .b2 { background: var(--cyan); } .b3 { background: #fff; }
+    .bt.petit { padding: 12px 14px; font-size: .95rem; justify-content: center; }
+    .memphis { position: absolute; width: 70px; height: 18px; background: linear-gradient(135deg, transparent 33%, var(--rose) 33% 66%, transparent 66%) 0 0/14px 18px; opacity: .9; pointer-events: none; }
+    .tri { position: absolute; width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-bottom: 20px solid var(--cyan); opacity: .85; pointer-events: none; }
+
+    /* Manche */
+    .tableau { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 6px; font-size: .8rem; color: var(--doux); }
+    .tableau b { font-size: 1.1rem; color: #fff; }
+    .tableau > :last-child { text-align: right; }
+    .compteur { position: relative; width: 112px; height: 52px; border-radius: 12px; background: #000; border: 3px solid #444; display: grid; place-items: center;
+      font-family: "Courier New", monospace; font-weight: 900; font-size: 2rem; color: var(--jaune); text-shadow: 0 0 10px var(--jaune); }
+    .compteur em { position: absolute; top: -9px; background: var(--rose); color: #fff; font-size: .58rem; padding: 2px 8px; border-radius: 8px; font-style: normal;
+      font-family: -apple-system, sans-serif; letter-spacing: .1em; text-shadow: none; }
+    .compteur.chrono { border-color: var(--rose); box-shadow: 0 0 16px var(--rose); color: #fff; text-shadow: none; width: 120px; }
+    .compteur.chrono.urgent { animation: clignote .5s steps(2) infinite; }
+    @keyframes clignote { 50% { color: var(--rose); } }
+    .lettres { display: flex; justify-content: center; gap: 4px; margin: 16px 0 4px; flex-wrap: wrap; }
+    .lettres i { width: var(--w, 30px); height: 38px; border-radius: 6px; background: rgba(255,255,255,.14); box-shadow: inset 0 -3px 0 rgba(255,255,255,.3);
+      display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 1.2rem; color: #111; }
+    .lettres i.l { background: #fff; box-shadow: 0 3px 0 #9aa; }
+    .lettres i.t { background: none; box-shadow: none; color: #fff; width: 10px; }
+    .lettres.gagne i.l { background: var(--jaune); animation: saute .4s calc(var(--k) * 50ms) both; }
+    .lettres.perdu i.l { background: #555; color: #fff; box-shadow: 0 3px 0 #222; }
+    @keyframes saute { 40% { transform: translateY(-10px); } }
+    .info { text-align: center; font-size: .78rem; color: var(--doux); margin: 0; min-height: 1.1em; }
+    .grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; margin-top: 16px; }
+    .grille .tv { height: 62px; padding: 5px 5px 12px; }
+    .grille .sc { font-size: .82rem; }
+    .grille .n { position: absolute; left: -6px; top: -8px; background: var(--rose); color: #fff; border-radius: 50%; width: 21px; height: 21px; display: grid; place-items: center;
+      font-size: .68rem; font-weight: 900; z-index: 3; font-family: -apple-system, sans-serif; }
+    .grille .n.p { background: #fff; color: #111; }
+    form.saisie { display: flex; gap: 8px; margin-top: 18px; }
+    form.saisie input { flex: 1; min-width: 0; border: 0; border-radius: 14px; padding: 14px; font: inherit; font-size: 1.1rem; font-weight: 800; color: #111; background: #fff;
+      text-transform: uppercase; box-shadow: 0 0 0 3px var(--cyan); -webkit-user-select: text; user-select: text; }
+    form.saisie input::placeholder { text-transform: none; color: #999; font-weight: 600; }
+    form.saisie button { border: 0; border-radius: 14px; padding: 0 18px; font-weight: 900; background: var(--jaune); color: #111; font-size: 1rem; }
+    .secoue { animation: secoue .35s; }
+    @keyframes secoue { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+    .essais { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 10px; min-height: 26px; }
+    .essais span { background: rgba(255,255,255,.14); border-radius: 10px; padding: 4px 10px; font-size: .78rem; font-weight: 700; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .actions button { border: 2px solid rgba(255,255,255,.25); background: rgba(0,0,0,.35); color: #fff; border-radius: 14px; padding: 11px 8px; font-weight: 800; font-size: .9rem; }
+    .suite { margin-top: 16px; }
+    .bandeau { text-align: center; margin-top: 14px; font-weight: 900; font-size: 1.15rem; }
+    .bandeau.ok { color: var(--jaune); } .bandeau.ko { color: #ddd; }
+
+    /* Finale : pyramide d'écrans posée sur des paliers de briques */
+    .fin { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-top: 14px; }
+    .fin .rang { gap: 5px; position: relative; }
+    .fin .tv { width: 80px; height: 58px; padding: 4px 4px 10px; border-radius: 10px; }
+    .fin .sc { font-size: .66rem; }
+    .fin .sc b { font-size: 1.15rem; display: block; }
+    .palier { display: grid; place-items: center; height: 15px; font-size: .68rem; font-weight: 900; color: #fff; text-shadow: 0 1px 0 #000; height: 15px; border-top: 2px solid #ffb48a; background: repeating-linear-gradient(90deg, var(--joint) 0 2px, transparent 2px 30px), linear-gradient(180deg, var(--brique2), var(--brique)); }
+    .indices { margin-top: 14px; padding: 10px 12px; border-radius: 16px; background: rgba(0,0,0,.45); border: 2px solid var(--cyan); }
+    .indices p { margin: 0; font-size: .75rem; color: var(--doux); }
+    .indices .w { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .indices .w span { background: var(--jaune); color: #111; font-weight: 900; border-radius: 8px; padding: 4px 10px; font-size: .92rem; }
+    .indices .w span.off { background: rgba(255,255,255,.12); color: #999; }
+
+    /* Duo */
+    .carton { margin-top: 18px; }
+    .carton .tv { height: 130px; }
+    .carton .sc { font-size: 2rem; }
+    .pistes { text-align: center; color: var(--doux); font-size: .82rem; margin: 14px 0 0; }
+    .duo-bt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    .duo-bt .bt { justify-content: center; font-size: 1.2rem; padding: 20px 10px; }
+
+    /* Bilan */
+    .grand .tv { height: 120px; max-width: 260px; margin: 18px auto 0; }
+    .grand .sc { font-size: 2.6rem; }
+    .grand .sc small { font-size: .9rem; }
+    .recap { margin-top: 18px; display: grid; gap: 6px; }
+    .recap div { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,.35); border-radius: 12px; padding: 9px 12px; font-size: .9rem; }
+    .recap div b { font-family: "Courier New", monospace; }
+    .recap .m { font-weight: 800; }
+    .recap .o { color: var(--jaune); } .recap .x { color: #aaa; }
+
+    dialog.regles { border: 0; border-radius: 22px; background: #14174a; color: #fff; max-width: 420px; width: calc(100% - 32px); padding: 20px; box-shadow: 0 0 0 3px var(--cyan); }
+    dialog.regles::backdrop { background: rgba(0,0,0,.6); }
+    dialog.regles h3 { margin: 0 0 8px; color: var(--jaune); }
+    dialog.regles p, dialog.regles li { font-size: .9rem; color: #e4e6ff; line-height: 1.4; }
+    dialog.regles ul { padding-left: 18px; }
+
+    /* Habillage de Noël : guirlande d'ampoules et sapin au sommet de la pyramide. */
+    .guirlande { display: none; }
+    .noel .guirlande { display: flex; justify-content: space-around; position: fixed; top: 0; left: 0; right: 0; height: 26px; z-index: 0; pointer-events: none;
+      padding-top: env(safe-area-inset-top); border-top: 2px solid #2b5d34; }
+    .noel .guirlande i { width: 9px; height: 13px; border-radius: 50% 50% 45% 45%; margin-top: 4px; background: var(--c); box-shadow: 0 0 10px var(--c); animation: luit 1.6s var(--d) infinite alternate; }
+    @keyframes luit { to { opacity: .35; box-shadow: none; } }
+    .sapin { display: none; }
+    .noel .sapin { display: inline; }
+    .noel .etoile { display: none; }
+  </style>
+</head>
+<body>
+  <div class="mur"></div>
+  <div class="guirlande" aria-hidden="true"></div>
+  <main>
+    <!-- Accueil -->
+    <section id="menu">
+      <div class="haut"><a href="../" aria-label="Retour">‹</a><span></span><button id="stats-btn" aria-label="Statistiques">📊</button></div>
+      <div class="memphis" style="left:0;top:70px"></div><div class="tri" style="right:16px;top:64px"></div>
+      <div class="memphis" style="right:-10px;top:250px;transform:rotate(-20deg)"></div>
+      <div class="pyr" id="pyr-menu"></div>
+      <div class="socle"></div>
+      <h2 class="titre">PHARAON</h2>
+      <p class="slogan">Trouvez le mot caché grâce aux indices qui s'allument, un écran après l'autre.</p>
+      <div class="boutons">
+        <button class="bt b1" id="go-jour"><i>📺</i><span id="jour-l">L'émission du jour<small>5 mots puis l'ascension finale · la même pour tous</small></span></button>
+        <button class="bt b2" id="go-libre"><i>🔁</i><span>Partie libre<small>Des mots au hasard, sans fin</small></span></button>
+        <button class="bt b3" id="go-duo"><i>👥</i><span>À deux sur un téléphone<small>L'un fait deviner à voix haute, l'autre cherche</small></span></button>
+        <button class="bt petit" id="go-regles" style="background:rgba(255,255,255,.12);color:#fff">? Les règles</button>
+      </div>
+    </section>
+
+    <!-- Manche (émission du jour ou partie libre) -->
+    <section id="manche" hidden>
+      <div class="haut"><button class="quitter" aria-label="Quitter">‹</button><h1 class="logo">PHARAON</h1><button class="aide" aria-label="Règles">?</button></div>
+      <div class="tableau"><span id="m-pos"></span><div class="compteur" id="m-pts"><em>EN JEU</em><span>50</span></div><span id="m-total"></span></div>
+      <div class="lettres" id="m-lettres"></div>
+      <p class="info" id="m-info"></p>
+      <div class="grille" id="m-grille"></div>
+      <div id="m-jeu">
+        <form class="saisie" id="m-form" autocomplete="off"><input id="m-in" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Votre proposition…"><button>OK</button></form>
+        <div class="essais" id="m-essais"></div>
+        <div class="actions"><button id="m-indice">💡 Indice suivant</button><button id="m-passe">🏳️ J'abandonne</button></div>
+      </div>
+      <div id="m-fin" hidden>
+        <p class="bandeau" id="m-bandeau"></p>
+        <button class="bt b1 petit suite" id="m-suite">Mot suivant ▶</button>
+      </div>
+    </section>
+
+    <!-- Finale -->
+    <section id="finale" hidden>
+      <div class="haut"><button class="quitter" aria-label="Quitter">‹</button><h1 class="logo">L'ASCENSION</h1><button class="aide" aria-label="Règles">?</button></div>
+      <div id="f-intro">
+        <p class="slogan" style="margin-top:18px">Dix écrans, 90 secondes, 3 indices au plus par mot. On peut passer un mot et y revenir. Chaque étage rapporte plus, et le sommet double vos points de finale.</p>
+        <button class="bt b1 petit" id="f-go">🎬 Lancer le chrono</button>
+      </div>
+      <div style="display:flex;justify-content:center;margin-top:6px"><div class="compteur chrono" id="f-chrono"><em>CHRONO</em><span>1:30</span></div></div>
+      <div class="fin" id="f-pyr"></div>
+      <div id="f-jeu" hidden>
+        <div class="indices"><p id="f-lab"></p><div class="w" id="f-ind"></div></div>
+        <form class="saisie" id="f-form" autocomplete="off"><input id="f-in" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Votre proposition…"><button>OK</button></form>
+        <div class="actions"><button id="f-indice">💡 Indice</button><button id="f-passe">⏭ Passer</button></div>
+      </div>
+    </section>
+
+    <!-- Duo -->
+    <section id="duo" hidden>
+      <div class="haut"><button class="quitter" aria-label="Quitter">‹</button><h1 class="logo">À DEUX</h1><button class="aide" aria-label="Règles">?</button></div>
+      <div id="d-intro">
+        <p class="slogan" style="margin-top:18px">Celui qui tient le téléphone voit le mot et le fait deviner avec des indices d'un seul mot, à voix haute. 90 secondes pour en faire trouver le plus possible. Puis on échange les rôles !</p>
+        <button class="bt b1 petit" id="d-go">🎬 C'est parti</button>
+      </div>
+      <div id="d-jeu" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+          <span style="color:var(--doux);font-size:.85rem">Trouvés <b id="d-n" style="color:#fff;font-size:1.2rem">0</b></span>
+          <div class="compteur chrono" id="d-chrono"><em>CHRONO</em><span>1:30</span></div>
+          <span style="color:var(--doux);font-size:.85rem;text-align:right">Passés <b id="d-p" style="color:#fff;font-size:1.2rem">0</b></span>
+        </div>
+        <div class="carton"><div class="tv"><div class="sc" id="d-mot"></div></div></div>
+        <p class="pistes" id="d-pistes"></p>
+        <div class="duo-bt"><button class="bt b1" id="d-ok">✓ Trouvé</button><button class="bt b3" id="d-skip">⏭ Passer</button></div>
+      </div>
+      <div id="d-fin" hidden>
+        <div class="grand"><div class="tv"><div class="sc" id="d-score"></div></div></div>
+        <div class="recap" id="d-recap"></div>
+        <div class="boutons" style="margin-top:16px"><button class="bt b1 petit" id="d-encore">🔁 On échange les rôles</button></div>
+      </div>
+    </section>
+
+    <!-- Bilan de l'émission -->
+    <section id="bilan" hidden>
+      <div class="haut"><button class="quitter" aria-label="Retour">‹</button><h1 class="logo">GÉNÉRIQUE</h1><button id="stats-btn2" aria-label="Statistiques">📊</button></div>
+      <div class="grand"><div class="tv"><div class="sc ok" id="b-score"></div></div></div>
+      <p class="info" style="margin-top:12px" id="b-info"></p>
+      <div class="recap" id="b-recap"></div>
+      <div class="boutons" style="margin-top:16px">
+        <button class="bt b1 petit" id="b-partage">📤 Partager mon score</button>
+        <button class="bt b2 petit" id="b-libre">🔁 Continuer en partie libre</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="regles" id="regles">
+    <h3>Les règles de Pharaon</h3>
+    <ul>
+      <li>Un mot est caché, sa <b>première lettre</b> est offerte. Des indices d'un seul mot s'allument un par un sur 6 écrans.</li>
+      <li>Trouvé avec 1 indice : <b>50 points</b>, puis 10 de moins à chaque nouvel indice (5 points au 6e).</li>
+      <li>Une mauvaise réponse allume l'indice suivant. Les accents et le pluriel ne comptent pas.</li>
+      <li><b>L'émission du jour</b> : 5 mots puis <b>l'ascension</b>, la même pour toute la famille.</li>
+      <li><b>L'ascension</b> : 10 écrans en 90 secondes, 3 indices au plus par mot. Étage du bas 20 pts, puis 40, puis 60. Trouver le mot du sommet <b>double</b> les points de la finale.</li>
+      <li>Écran jaune avec ✓ : trouvé. Écran rayé avec ✗ : raté.</li>
+    </ul>
+    <button class="bt b1 petit" onclick="this.closest('dialog').close()">Compris</button>
+  </dialog>
+  <div class="toast" id="toast"></div>
+
+  <script src="../stats.js"></script>
+  <script src="mots.js"></script>
+  <script src="jeu.js"></script>
+</body>
+</html>

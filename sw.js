@@ -1,6 +1,6 @@
 // Garde les fichiers en cache pour jouer hors connexion.
 // Les fichiers sont toujours redemandés au réseau d'abord, donc les mises à jour arrivent seules.
-const VERSION = 'v30';
+const VERSION = 'v31';
 const CORE = [
   './', 'index.html', 'style.css', 'stats.js', 'noel.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/apple-touch-icon.png', 'manifest-noel.webmanifest',
@@ -24,6 +24,7 @@ const CORE = [
   'cartes/freecell.js', 'cartes/dame.js', 'cartes/app.js',
   'avent/', 'avent/index.html', 'avent/avent.js',
   'points/', 'points/index.html', 'points/moteur.js', 'points/niveaux.js', 'points/jeu.js',
+  'pharaon/', 'pharaon/index.html', 'pharaon/jeu.js', 'pharaon/mots.js',
   'pousse/', 'pousse/index.html', 'pousse/pousse.css', 'pousse/physique.js', 'pousse/jeu.js',
 ];
 
