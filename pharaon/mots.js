@@ -1,4 +1,4 @@
-// Mots de Pharaon : [mot, [6 indices d'un mot, du plus vague au plus précis]].
+// Mots de Néfertiti : [mot, [6 indices d'un mot, du plus vague au plus précis]].
 // Un indice ne contient jamais le mot ni sa racine. Les finales prennent les 3 derniers indices.
 const MOTS = [
   ['BAIGNOIRE', ['émail', 'pieds', 'robinet', 'mousse', 'bain', 'canard']],
