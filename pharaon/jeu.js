@@ -1,4 +1,4 @@
-// Pharaon : deviner un mot à partir d'indices d'un seul mot qui s'allument sur des écrans cathodiques.
+// Néfertiti : deviner un mot à partir d'indices d'un seul mot qui s'allument sur des écrans cathodiques.
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/Œ/g, 'OE').replace(/Æ/g, 'AE').replace(/[^A-Z]/g, '');
@@ -72,8 +72,8 @@ function menu() {
   voir('menu');
   const r = (n) => `<div class="rang">${n}</div>`;
   $('#pyr-menu').innerHTML = r(tv('<b class="etoile">★</b><b class="sapin">🎄</b>'))
-    + r(tv('P') + tv('?', 'neige'))
-    + r(tv('', 'neige') + tv('A') + tv('', 'neige'));
+    + r(tv('N') + tv('?', 'neige'))
+    + r(tv('', 'neige') + tv('É') + tv('', 'neige'));
   const j = S.jours[AUJ];
   $('#jour-l').innerHTML = j && j.fini
     ? `L'émission n°${NUM} · ${j.score} pts<small>Déjà jouée aujourd'hui : revoir le générique</small>`
@@ -275,7 +275,7 @@ function partager() {
   const j = S.jours[AUJ];
   const l1 = j.res.map((r) => (r.p ? '🟨' : '⬛')).join('');
   const tours = ETAGES.slice().reverse().map((et) => et.map((i) => (j.fin.etat[i] === 1 ? '🟨' : '⬛')).join('')).join('\n');
-  const txt = `📺 Pharaon n°${j.num} · ${j.score} pts\n${l1}\n${tours}\nhttps://bvialade.github.io/oustaGames/pharaon/`;
+  const txt = `📺 Néfertiti n°${j.num} · ${j.score} pts\n${l1}\n${tours}\nhttps://bvialade.github.io/oustaGames/pharaon/`;
   if (navigator.share) navigator.share({ text: txt }).catch(() => {});
   else navigator.clipboard.writeText(txt).then(() => toast('Copié !'));
 }
@@ -329,7 +329,7 @@ function finirDuo() {
 function stats() {
   const jours = Object.entries(S.jours).filter(([, j]) => j.fini).sort((a, b) => a[0].localeCompare(b[0]));
   Stats.open({
-    title: '📺 Pharaon',
+    title: '📺 Néfertiti',
     tabs: [{ id: 'jour', label: 'Émissions' }, { id: 'mots', label: 'Mots' }, { id: 'duo', label: 'À deux' }],
     render(tab) {
       if (tab === 'jour') {
