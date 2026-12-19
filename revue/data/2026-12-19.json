@@ -1,0 +1,460 @@
+{
+ "date": "2026-12-19",
+ "articles": [
+  {
+   "rubrique": "france",
+   "une": true,
+   "titre": "Budget 2027 : les textes de l'État et de la Sécu définitivement adoptés",
+   "resume": "Après deux mois de blocage, l'Assemblée a rejeté vendredi les quatre dernières motions de censure déposées par LFI et le PS. Les budgets de l'État et de la Sécurité sociale pour 2027 sont adoptés, et le gouvernement de Sébastien Lecornu reste en place.",
+   "source": {
+    "nom": "Le Figaro",
+    "url": "https://www.lefigaro.fr/elections/presidentielles/apres-deux-mois-de-blocage-parlementaire-les-budgets-de-l-etat-et-de-la-secu-definitivement-adoptes-20261218"
+   },
+   "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/18/9c9734e788fb47f68a1692862d30f23ea5bcadc9d6bbaf8d207af950c3816d5b.jpg",
+   "detail": [
+    "Vendredi après-midi, le Premier ministre faisait face à quatre ultimes motions de censure, deux des Insoumis et deux des socialistes, visant le projet de loi de finances et celui de la Sécurité sociale, passés par l'article 49.3. Aucune n'a approché la majorité absolue de 288 voix : la plus suivie, celle du PS sur le budget de la Sécu, a recueilli 149 voix. Le Rassemblement national ne les a pas votées.",
+    "Les textes prévoient notamment de réindexer les pensions de retraite sur l'inflation et de maintenir la suspension de la réforme des retraites. L'abattement fiscal de 10 % des retraités sera plafonné beaucoup plus bas qu'aujourd'hui. Les aides au logement sont gelées, une taxe vise les produits sucrés et la surtaxe sur les grandes entreprises est alourdie.",
+    "Le gouvernement vise un déficit public de 5 % du PIB en 2027 et un déficit de la Sécurité sociale réduit à environ 13,7 milliards d'euros. Selon la presse, Sébastien Lecornu entend saisir lui-même le Conseil constitutionnel sur certains points avant la promulgation, ce qui met fin à un long feuilleton budgétaire."
+   ]
+  },
+  {
+   "rubrique": "sport",
+   "une": true,
+   "titre": "Euro de handball : les Bleues éliminent la Norvège et filent en finale",
+   "resume": "Les handballeuses françaises ont battu la Norvège, triple tenante des titres olympique, mondial et européen, 33-32 après prolongation vendredi à Katowice. Elles affronteront l'Allemagne dimanche en finale, six ans après leur dernière finale européenne.",
+   "source": {
+    "nom": "Libération",
+    "url": "https://www.liberation.fr/sports/les-bleues-realisent-lexploit-contre-les-reines-norvegiennes-et-rejoignent-la-finale-de-leuro-20261218_PJO5Z5NXMBEXPD5GVFBGIVJXTQ/"
+   },
+   "detail": [
+    "Menées de deux buts à une minute et demie de la fin du temps réglementaire, les Françaises sont revenues à hauteur grâce à Laura Schneider puis à Lucie Granier, qui a égalisé au buzzer. En prolongation, elles ont pris l'avantage et l'ont conservé jusqu'au dernier coup franc norvégien, repoussé par la défense, pour s'imposer d'un but.",
+    "La Norvège restait sur 32 victoires consécutives en compétition et n'avait plus perdu depuis le premier match des Jeux de 2024. Grâce Zaadi a mené le jeu tricolore, tandis que Sarah Bouktit et Méline Nocandy ont inscrit des buts décisifs dans la Spodek Arena.",
+    "Les Bleues n'avaient plus atteint de finale internationale depuis les JO de Paris 2024. Dimanche, face à l'Allemagne, qui a battu la Hongrie dans l'autre demi-finale, elles tenteront de décrocher un deuxième titre européen après celui obtenu à domicile en 2018."
+   ]
+  },
+  {
+   "rubrique": "culture",
+   "une": true,
+   "titre": "Le chanteur William Sheller est mort à l'âge de 80 ans",
+   "resume": "L'auteur d'« Un homme heureux » et du « Carnet à spirale » est mort jeudi dans son sommeil, a annoncé sa fille. Compositeur de formation classique passé à la variété, il était qualifié par Emmanuel Macron de « monument de la chanson française ».",
+   "source": {
+    "nom": "Le Monde",
+    "url": "https://www.lemonde.fr/disparitions/article/2026/12/18/william-sheller-chanteur-et-compositeur-a-l-electisme-raisonne-est-mort-a-l-age-de-80-ans_6822797_3382.html"
+   },
+   "image": "https://img.lemde.fr/2015/10/16/360/0/4320/2160/644/322/60/0/925a2ee_28480-bz7i51.jpg",
+   "detail": [
+    "William Sheller est mort le 17 décembre, a fait savoir sa fille Johanna Hand sur les réseaux sociaux. Malade depuis plusieurs années, le musicien vivait retiré dans le Loiret et avait annoncé en 2021 qu'il quittait la scène. Son dernier album, « Stylus », datait de 2015.",
+    "Nourri de musique classique, il mêlait orchestre, cuivres et piano à la chanson. « Un homme heureux », seul inédit de l'album en public « Sheller en solitaire », lui a valu en 1992 la Victoire de la chanson de l'année. On lui doit aussi « Rock'n'dollars », sorti en 1975, et des musiques de film.",
+    "Les hommages se sont multipliés. Interrogés par La Dépêche, le rappeur Abd al Malik a salué la finesse de son écriture et son rapport au piano, et le critique Michka Assayas le raffinement de sa musique. Véronique Sanson a aussi rendu hommage à son ami disparu."
+   ]
+  },
+  {
+   "rubrique": "monde",
+   "titre": "Luigi Mangione condamné à 35 ans de prison pour le meurtre d'un patron d'assurance",
+   "resume": "Une juge fédérale de New York a condamné vendredi Luigi Mangione, 28 ans, à 425 mois de prison pour le meurtre de Brian Thompson, dirigeant d'UnitedHealthcare, tué en pleine rue à Manhattan en décembre 2024. Le parquet réclamait la perpétuité.",
+   "source": {
+    "nom": "Le Monde",
+    "url": "https://www.lemonde.fr/international/article/2026/12/18/etats-unis-luigi-mangione-condamne-a-trente-cinq-ans-de-prison-dans-l-affaire-du-meurtre-du-patron-d-unitedhealthcare-a-new-york-en-2024_6822898_3210.html"
+   },
+   "image": "https://img.lemde.fr/2026/12/18/434/0/5201/2600/644/322/60/0/39af920_ftp-1-fresokthlwuf-afp-e2xt4we.jpg",
+   "detail": [
+    "La juge Margaret Garnett a prononcé une peine d'un peu plus de 35 ans, entre les réquisitions du parquet, qui demandait la prison à vie, et la défense, qui plaidait pour 25 ans au maximum. L'accusé avait plaidé coupable en août de deux chefs de traque ayant entraîné la mort, après avoir longtemps nié.",
+    "Dans une lettre adressée à la juge, il s'était dit « profondément désolé » auprès de la famille de la victime. Des soutiens ont campé plusieurs jours devant le palais de justice de Manhattan pour assister à l'audience, signe de l'écho qu'a eu l'affaire aux États-Unis.",
+    "Brian Thompson, 50 ans, avait été abattu d'une balle dans le dos le 4 décembre 2024 alors qu'il se rendait à une conférence d'investisseurs. Selon l'enquête, Luigi Mangione, souffrant de douleurs chroniques, nourrissait une forte hostilité envers le système d'assurance santé américain."
+   ]
+  },
+  {
+   "rubrique": "monde",
+   "titre": "Washington autorise près de 7 milliards de dollars de ventes d'armes à Israël",
+   "resume": "Le gouvernement américain a donné son feu vert vendredi à des ventes d'armement à Israël pour près de 7 milliards de dollars, selon le New York Times. Le département d'État a confirmé treize ventes à quatre pays pour 7,7 milliards, sans détailler la part israélienne.",
+   "source": {
+    "nom": "Le Figaro",
+    "url": "https://www.lefigaro.fr/conjoncture/les-etats-unis-autorisent-pres-de-7-milliards-de-dollars-de-vente-d-armes-a-israel-20261219"
+   },
+   "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/19/c7056dcf2239ed801223c94917aecbd02f31f872bb6c4abd131a4e0b96096f02.jpg",
+   "detail": [
+    "D'après le quotidien new-yorkais, les contrats portent sur des dizaines de milliers de bombes et sur des missiles destinés à l'armée israélienne. Le département d'État parle d'un soutien pour reconstituer les stocks d'Israël après des années de confrontation avec le Hamas, le Hezbollah et d'autres groupes soutenus par l'Iran.",
+    "La sénatrice démocrate Jeanne Shaheen reproche à l'exécutif d'avoir attendu la toute fin de la session parlementaire, ce qui complique une opposition des élus. Elle juge la livraison de ces bombes prématurée et demande au gouvernement de revenir sur sa décision.",
+    "Le soutien militaire à Israël est devenu un sujet de débat aux États-Unis, sur fond de baisse du soutien de l'opinion. Début novembre, Donald Trump avait annoncé la fin de l'aide financière annuelle de 3,8 milliards de dollars. Il doit recevoir mardi en Floride le nouveau dirigeant israélien Gadi Eisenkot."
+   ]
+  },
+  {
+   "rubrique": "monde",
+   "titre": "Pluies et coulées de boue : au moins 30 morts en Équateur et au Pérou",
+   "resume": "Des crues et glissements de terrain ont fait au moins 30 morts et 23 disparus en Équateur et au Pérou. Au Pérou, une coulée de boue a enseveli des maisons à 3 600 mètres d'altitude ; en Équateur, les pluies sont liées au phénomène El Niño.",
+   "source": {
+    "nom": "Le Figaro",
+    "url": "https://www.lefigaro.fr/international/des-intemperies-meurtrieres-font-au-moins-30-morts-et-23-disparus-en-equateur-et-au-perou-20261219"
+   },
+   "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/19/d7560cc0664ada495fe627f11dab876639c59111c8dbfd38703b99304c2767c4.jpg",
+   "detail": [
+    "En Équateur, onze personnes sont mortes vendredi et douze sont portées disparues à San Vicente, dans la province côtière de Manabi, selon les pompiers. Deux autres sont décédées à Manta, l'un des principaux ports du pays. Un habitant affirme que l'eau est montée jusqu'à trois mètres, du jamais-vu selon lui.",
+    "Depuis fin août, les catastrophes liées à El Niño ont fait 74 morts en Équateur, selon l'organisme national de gestion des risques. Le pays de 18 millions d'habitants a déclaré l'état d'urgence le 14 décembre pour mobiliser davantage de moyens.",
+    "Au Pérou, une avalanche de boue et de roches a recouvert mercredi soir des habitations du district d'Ascension, dans la province de Huancavelica. Le gouvernement fait état d'au moins 21 morts et 11 disparus. Les recherches pourraient durer encore deux ou trois jours et environ 350 personnes ont été relogées."
+   ]
+  },
+  {
+   "rubrique": "monde",
+   "titre": "Liban : l'ONU organise le retrait progressif de la Finul en 2027",
+   "resume": "Le Conseil de sécurité a adopté jeudi une résolution présentée par la France qui permet aux casques bleus de la Finul de poursuivre certaines missions en 2027, comme l'aide au déminage et le soutien à l'armée libanaise, dans le cadre d'un retrait progressif.",
+   "source": {
+    "nom": "Le Monde",
+    "url": "https://www.lemonde.fr/international/article/2026/12/18/liban-le-conseil-de-securite-de-l-onu-autorise-la-finul-a-continuer-certaines-missions-en-2027_6822888_3210.html"
+   },
+   "image": "https://img.lemde.fr/2026/12/18/636/0/7638/3819/644/322/60/0/551f683_upload-1-cz8re64b1hga-afp-20261214-e2hb8nq-v1-highres-lebanonisraelusiranwarunifil.jpg",
+   "detail": [
+    "Le mandat de la Force intérimaire des Nations unies au Liban arrive à échéance le 31 décembre et n'est pas renouvelé. La résolution encadre un départ « progressif et ordonné » : pendant cette période, les casques bleus pourront aider au déminage, soutenir la marine libanaise et escorter l'aide humanitaire, selon les conditions de sécurité.",
+    "Ils devront aussi informer le Conseil sur les événements majeurs au sud du fleuve Litani et maintenir des contacts entre armées libanaise et israélienne. Le Conseil doit se prononcer d'ici à fin mars 2027 sur la forme du futur soutien international au Liban.",
+    "Beyrouth souhaitait une prolongation complète du mandat. Selon la presse libanaise, le Hezbollah rejette le texte, tandis que l'ambassadeur israélien à l'ONU s'est félicité de la fin programmée de la mission. Pour la France, ce vote permet de gagner du temps."
+   ]
+  },
+  {
+   "rubrique": "monde",
+   "titre": "Le Rwanda se prépare à accueillir des migrants expulsés d'Europe",
+   "resume": "Kigali compte recevoir des déboutés de l'asile renvoyés par cinq pays européens, dont l'Allemagne et les Pays-Bas, dans une « plateforme de retour ». Le Rwanda veut faire de ce projet un levier de développement, et vise une signature dès janvier 2027.",
+   "source": {
+    "nom": "Le Monde",
+    "url": "https://www.lemonde.fr/afrique/article/2026/12/19/le-rwanda-va-accueillir-des-migrants-expulses-d-europe-l-idee-est-de-leur-montrer-qu-emprunter-ces-routes-dangereuses-ne-sert-plus-a-rien_6823284_3212.html"
+   },
+   "image": "https://img.lemde.fr/2026/12/17/480/0/5760/2880/644/322/60/0/2ea0a99_upload-1-x1lzqmff1gzo-8k7a7757.jpg",
+   "detail": [
+    "Le projet a été présenté mi-novembre à Vienne par l'Allemagne, l'Autriche, le Danemark, la Grèce et les Pays-Bas. Il concerne des étrangers sous le coup d'une décision de retour exécutoire. Une phase pilote d'une centaine de personnes est évoquée, les cinq États prenant les coûts en charge. La France ne participe pas.",
+    "Selon le ministre rwandais de l'Intérieur, Vincent Biruta, l'accord pourrait être signé en janvier et les premiers arrivants accueillis vers le milieu de 2027. Kigali, qui avait déjà négocié des accords migratoires par le passé, notamment avec le Royaume-Uni, récuse l'expression de « hub de retour ».",
+    "Ces centres sont rendus possibles par le nouveau règlement européen sur les retours. Des associations et des élus y voient une rupture avec les valeurs européennes, tandis que les pays promoteurs veulent dissuader les départs par des routes migratoires dangereuses."
+   ]
+  },
+  {
+   "rubrique": "monde",
+   "titre": "Chagos : Maurice annonce une feuille de route avec Londres pour la restitution",
+   "resume": "Le Premier ministre mauricien Navin Ramgoolam a affirmé jeudi avoir trouvé avec le Royaume-Uni une « feuille de route crédible » pour la restitution de l'archipel des Chagos, où se trouve la base militaire américaine de Diego Garcia. Le processus était gelé depuis avril.",
+   "source": {
+    "nom": "Le Monde",
+    "url": "https://www.lemonde.fr/international/article/2026/12/18/accord-trouve-avec-le-royaume-uni-sur-une-feuille-de-route-credible-pour-la-restitution-des-chagos-selon-maurice_6822863_3210.html"
+   },
+   "image": "https://img.lemde.fr/2026/12/18/43/0/2928/1464/644/322/60/0/cc34830_upload-1-g09zkzvh1kkt-ap26287608198113.jpg",
+   "detail": [
+    "Navin Ramgoolam s'est exprimé devant l'Assemblée nationale mauricienne après la visite d'une délégation britannique. Il espère une solution acceptable dans les deux prochains mois. Maurice doit étudier les pistes discutées avant de transmettre sa position à Londres, où une délégation mauricienne est attendue.",
+    "L'accord conclu en 2025 prévoyait la souveraineté mauricienne sur l'archipel et un bail de 99 ans sur Diego Garcia. Il avait été suspendu sous la pression de Washington, Donald Trump l'ayant jugé très défavorable. En 2019, la Cour internationale de justice avait estimé que la séparation des Chagos de Maurice était contraire au droit à la décolonisation."
+   ]
+  },
+  {
+   "rubrique": "monde",
+   "titre": "Meta va limiter les ados américains à deux heures par jour sur Instagram et Facebook",
+   "resume": "À partir de février 2027, les adolescents américains ne pourront plus passer plus de deux heures par jour, cumulées, sur Instagram et Facebook, sauf accord d'un parent. Cette limite découle d'accords passés par Meta avec la quasi-totalité des États américains.",
+   "source": {
+    "nom": "RTBF",
+    "url": "https://www.rtbf.be/article/meta-limite-les-ados-americains-deux-heures-par-jour-maximum-sur-instagram-et-facebook-11832283"
+   },
+   "detail": [
+    "Le plafond s'applique par défaut et additionne le temps passé sur les deux applications, y compris sur d'éventuels comptes secondaires. Les messages privés n'entrent pas dans le calcul. Des rappels invitent à faire une pause toutes les 15 minutes de défilement, l'accès est coupé la nuit et les notifications sont suspendues le soir.",
+    "Ces mesures découlent d'accords conclus cet été avec 47 ou 48 États, selon les sources, pour mettre fin à des poursuites sur l'addiction des jeunes. Meta dit être prêt à abaisser la limite à une heure si TikTok, YouTube ou Snapchat adoptent les mêmes règles, et appelle ses concurrents à suivre."
+   ]
+  },
+  {
+   "rubrique": "france",
+   "titre": "Manifestation du 19 décembre : la justice confirme l'interdiction du défilé parisien",
+   "resume": "Le tribunal administratif de Paris a rejeté vendredi le recours contre l'interdiction du parcours République-Nation prévu samedi contre la vie chère. La préfecture ne propose qu'un rassemblement statique cours de Vincennes ; 70 000 policiers et gendarmes sont mobilisés en France.",
+   "source": {
+    "nom": "La Dépêche",
+    "url": "https://www.ladepeche.fr/2026/12/19/decryptage-manifestations-du-19-decembre-vers-un-nouveau-17-octobre-comment-les-70-000-policiers-et-gendarmes-mobilises-comptent-empecher-pillages-et-13710704.php"
+   },
+   "image": "https://images.ladepeche.fr/api/v1/images/view/6b255ad3f130fc96a90b3081/hd/image.jpg?v=1",
+   "detail": [
+    "Le défilé avait été déclaré par la coordination des gilets jaunes, l'Interfac, des organisations lycéennes et étudiantes et la CGT-Paris. La préfecture de police l'a interdit jeudi et proposé à la place un rassemblement statique cours de Vincennes, plus éloigné du centre de la capitale. Le juge des référés a validé ce choix.",
+    "L'avocate de l'Unef, Chirinne Ardakani, regrette une atteinte record aux libertés et estime que le Conseil d'État n'aura pas le temps de statuer. La coordination des gilets jaunes appelle à ne pas se rendre cours de Vincennes et dit étudier un recours. Selon l'avocate, ce type d'interdiction pousse les organisateurs à ne plus déclarer leurs cortèges.",
+    "Les autorités redoutent une répétition du 17 octobre, quand près de 2 500 commerces avaient été dégradés ou pillés. Le ministre de l'Intérieur Laurent Nuñez a annoncé un dispositif maintenu jusqu'à dimanche, avec les unités d'élite, et Emmanuel Macron a réuni vendredi un Conseil de défense."
+   ]
+  },
+  {
+   "rubrique": "france",
+   "titre": "Parkings des hôpitaux : le Sénat vote la gratuité ciblée et un tarif plafonné",
+   "resume": "Le Sénat a adopté jeudi, par 325 voix contre 2, une proposition de loi sur les parkings des hôpitaux publics. Elle prévoit la gratuité pour certains patients et leurs accompagnants, et plafonne le tarif des visiteurs à 20 euros par 24 heures.",
+   "source": {
+    "nom": "Public Sénat",
+    "url": "https://www.publicsenat.fr/actualites/sante/gratuite-des-parkings-hospitaliers-comment-la-proposition-de-loi-a-evolue-au-senat"
+   },
+   "detail": [
+    "Le texte, porté à l'origine par le député socialiste Stéphane Hablot, réserve la gratuité aux patients hospitalisés à temps complet, à ceux qui suivent des soins réguliers et à leurs accompagnants, aux titulaires d'une carte de stationnement pour personnes handicapées et aux parents d'enfants hospitalisés.",
+    "Les sénateurs ont supprimé les deux heures gratuites pour les visiteurs votées par les députés. Ils les remplacent par un plafond de 20 euros par 24 heures et de 100 euros pour un abonnement mensuel. Pour les autres usagers, chaque hôpital fixera ses règles après avis de sa commission des usagers. Le texte poursuit sa navette parlementaire."
+   ]
+  },
+  {
+   "rubrique": "france",
+   "titre": "Attentat de la rue Copernic : le Canada refuse d'extrader Hassan Diab",
+   "resume": "Ottawa a refusé de livrer à la France Hassan Diab, universitaire libano-canadien condamné par défaut à la perpétuité en 2023 pour l'attentat contre une synagogue parisienne qui avait fait quatre morts en 1980. Les parties civiles dénoncent une décision « indigne ».",
+   "source": {
+    "nom": "Libération",
+    "url": "https://www.liberation.fr/societe/police-justice/attentat-de-la-rue-copernic-le-canada-refuse-dextrader-le-coupable-vers-la-france-20261218_J2U5YP3JLNAXFN2G4D5QAHCURU/"
+   },
+   "detail": [
+    "Le 3 octobre 1980, une bombe placée sur une moto avait explosé devant la synagogue de la rue Copernic, à Paris. Hassan Diab, qui a toujours nié, a été condamné à la perpétuité par la cour d'assises spéciale en avril 2023, en son absence. Il avait déjà été extradé en 2014, puis libéré après un non-lieu en 2018 et était rentré au Canada.",
+    "Selon l'AFP, le Canada a rejeté la nouvelle demande française en estimant que le seuil légal n'était pas atteint. Le mandat d'arrêt reste valable dans d'autres pays. L'avocat de parties civiles Antoine Casubolo Ferro parle d'un refus indigne, tandis que la défense de Hassan Diab maintient son innocence."
+   ]
+  },
+  {
+   "rubrique": "france",
+   "titre": "Attentat de la basilique de Nice : la perpétuité réelle confirmée en appel",
+   "resume": "La cour d'assises spéciale d'appel de Paris a condamné vendredi Brahim Aouissaoui à la réclusion criminelle à perpétuité incompressible pour l'attaque de la basilique Notre-Dame de Nice, où trois personnes avaient été tuées le 29 octobre 2020.",
+   "source": {
+    "nom": "Libération",
+    "url": "https://www.liberation.fr/societe/police-justice/attentat-contre-la-basilique-de-nice-en-appel-laccusation-requiert-la-confirmation-de-la-perpetuite-reelle-20261218_AZ2G2MIK6ZDODIYDXOD6KPTT74/"
+   },
+   "detail": [
+    "La cour a suivi les réquisitions de l'avocate générale et confirmé la peine prononcée en première instance en février 2025, la plus lourde du code pénal. Le Tunisien de 27 ans a été reconnu coupable de l'ensemble des faits ; la cour a souligné leur extrême gravité et un risque de récidive jugé très élevé.",
+    "Le procès en appel s'était ouvert le 7 décembre. Son avocat, Me Romain Ruiz, avait plaidé contre cette « peine de mort blanche » et envisage un pourvoi en cassation en invoquant le droit européen, qui exige une possibilité de réexamen des peines perpétuelles."
+   ]
+  },
+  {
+   "rubrique": "france",
+   "titre": "Affaire Depardieu : l'acteur et la plaignante saisissent la Cour de cassation",
+   "resume": "Gérard Depardieu et Charlotte Arnould contestent tous deux l'arrêt de la cour d'appel de Paris qui a renvoyé l'acteur devant une cour criminelle pour un seul des deux viols dénoncés en 2018. La Cour de cassation devra vérifier la conformité juridique de cette décision.",
+   "source": {
+    "nom": "La Dépêche",
+    "url": "https://www.ladepeche.fr/2026/12/18/affaire-gerard-depardieu-la-cour-de-cassation-va-devoir-se-prononcer-sur-le-renvoi-en-proces-de-lacteur-pour-viol-sur-charlotte-arnould-13710211.php"
+   },
+   "image": "https://images.ladepeche.fr/api/v1/images/view/6b2525f8e75df9342f0e1c68/hd/image.jpg?v=1",
+   "detail": [
+    "Le 26 novembre, la cour d'appel a maintenu un procès pour des faits du 7 août 2018, survenus au domicile parisien du comédien, où la jeune femme, alors âgée de 22 ans, était venue répéter une scène. Elle a en revanche prononcé un non-lieu pour un second épisode dénoncé six jours plus tard.",
+    "Pour ce second épisode, les juges ont estimé qu'aucun stratagème particulier n'avait été établi. L'acteur, qui conteste les accusations, a formé un pourvoi le 16 décembre. Charlotte Arnould et le Collectif féministe contre le viol ont fait de même deux jours plus tard, selon une source judiciaire.",
+    "La haute juridiction n'examine pas la réalité des faits mais seulement le respect du droit par la cour d'appel. Sa décision conditionnera la tenue et le périmètre d'un futur procès devant la cour criminelle départementale de Paris."
+   ]
+  },
+  {
+   "rubrique": "toulouse",
+   "titre": "Black Eyed Peas, Orelsan et Christophe Maé au Rose Festival 2027",
+   "resume": "Le festival créé par Bigflo & Oli a dévoilé ses douze premiers artistes : les Black Eyed Peas fermeront la sixième édition, du 27 au 29 août 2027 au MEETT, près de Toulouse. Orelsan et Christophe Maé sont aussi à l'affiche.",
+   "source": {
+    "nom": "Le Journal Toulousain",
+    "url": "https://www.lejournaltoulousain.fr/occitanie/haute-garonne/toulouse/black-eyed-peas-orelsan-christophe-mae-rose-festival-2027-frappe-fort-toulouse-407549/"
+   },
+   "detail": [
+    "Les dates ont été décalées d'un jour pour accueillir le groupe américain, en tête d'affiche le dimanche 29 août. Le programme compte aussi Peggy Gou, Djadja & Dinaz, Adèle Castillon, La Fouine ou encore Christophe Maé, qui fêtera ses vingt ans de carrière. D'autres noms doivent être annoncés.",
+    "Installé au parc des expositions d'Aussonne, le Rose Festival avait réuni 120 000 festivaliers en 2026. La billetterie de l'édition 2027 est déjà ouverte, et la présence de la chanteuse Fergie aux côtés des Black Eyed Peas reste incertaine, selon La Dépêche."
+   ]
+  },
+  {
+   "rubrique": "toulouse",
+   "titre": "Baziège autorise le Père Noël à poser son traîneau sur les toits",
+   "resume": "Le conseil municipal de Baziège, au sud-est de Toulouse, a adopté le 16 décembre une délibération humoristique qui permet au Père Noël de survoler la commune et de stationner sur les toits dans la nuit du 24 au 25 décembre.",
+   "source": {
+    "nom": "Le Journal Toulousain",
+    "url": "https://www.lejournaltoulousain.fr/occitanie/haute-garonne/actualites-haute-garonne/baziege-pere-noel-stationner-toits-407606/"
+   },
+   "detail": [
+    "Présentée comme une « délibération exceptionnelle », la décision autorise le traîneau à se poser temporairement sur les habitations le temps de la distribution des cadeaux. Une façon pour la commune de Haute-Garonne de jouer avec le langage administratif à l'approche des fêtes.",
+    "Baziège n'est pas seule : d'autres villes, comme Argentan dans l'Orne ou Charmont-sous-Barbuise dans l'Aube, ont pris des arrêtés comparables cette année. Ces textes humoristiques en faveur du Père Noël reviennent chaque mois de décembre dans plusieurs communes de France."
+   ]
+  },
+  {
+   "rubrique": "toulouse",
+   "titre": "L'Occitanie consacre 62 millions d'euros à sa souveraineté numérique",
+   "resume": "La Région Occitanie a adopté jeudi un plan pour un numérique « de confiance, responsable et souverain » doté de 62 millions d'euros d'ici 2030. Plus de la moitié doit servir à réduire la dépendance aux géants américains, avec notamment un assistant d'IA souverain.",
+   "source": {
+    "nom": "La Dépêche",
+    "url": "https://www.ladepeche.fr/2026/12/19/intelligence-artificielle-gafam-datacenters-loccitanie-mise-62-millions-deuros-sur-sa-souverainete-numerique-13710030.php"
+   },
+   "image": "https://images.ladepeche.fr/api/v1/images/view/6b250f6a67c92dbf6b0532d2/hd/image.jpg?v=1",
+   "detail": [
+    "Le plan a été voté lors de l'assemblée plénière du 17 décembre à Montpellier. Il comprend dix mesures et cherche à concilier essor de l'intelligence artificielle, protection des données des entreprises et accueil de centres de données très gourmands en énergie, sans freiner la transition écologique.",
+    "Sur l'enveloppe, 33 millions d'euros iront à la souveraineté numérique européenne. La Région prévoit de déployer d'ici 2028 dans ses services un assistant d'IA souverain, encadré par une charte dès début 2027, et d'offrir aux entreprises locales des capacités de calcul pour développer leurs propres outils.",
+    "Ce programme s'ajoute à un contrat de filière numérique de 150 millions d'euros adopté en 2023 et à un plan dédié à l'intelligence artificielle de 60 millions pour 2024-2028. La présidente Carole Delga dit vouloir innover sans renoncer aux valeurs de la collectivité."
+   ]
+  },
+  {
+   "rubrique": "toulouse",
+   "titre": "Gifi : le Toulousain Centrakor propose de reprendre 88 magasins",
+   "resume": "L'enseigne d'équipement de la maison Centrakor a déposé une offre de reprise partielle de Gifi, en redressement judiciaire, portant sur 88 des 500 magasins. Au total, 35 offres ont été déposées devant le tribunal de commerce de Toulouse, qui se réunira le 8 janvier.",
+   "source": {
+    "nom": "La Dépêche",
+    "url": "https://www.ladepeche.fr/2026/12/18/gifi-en-redressement-judiciaire-le-toulousain-centrakor-depose-une-offre-de-reprise-pour-racheter-une-partie-des-magasins-13710677.php"
+   },
+   "image": "https://images.ladepeche.fr/api/v1/images/view/6b255ea80bd689346a073b30/hd/image.jpg?v=1",
+   "detail": [
+    "Centrakor, qui revendique 400 points de vente et plus d'un milliard d'euros de chiffre d'affaires, ne reprendrait qu'environ 18 % du réseau de Gifi. L'enseigne affirme que son offre figure au cinquième rang sur 35, sans détailler le nombre d'emplois préservés.",
+    "La proposition la plus large réunit le fondateur de Gifi, Philippe Ginestet, l'italien Risparmio Casa, Intermarché et le britannique B&M. Elle porte sur 340 magasins et le siège de Villeneuve-sur-Lot, mais ne garderait qu'environ 2 500 des 5 300 salariés.",
+    "D'autres candidats, dont plusieurs distributeurs et un groupe chinois d'import-export, visent des lots de magasins, ce qui fait craindre une vente à la découpe. Le tribunal examinera le 8 janvier 2027 les perspectives de l'entreprise au vu de ces offres."
+   ]
+  },
+  {
+   "rubrique": "economie",
+   "titre": "Le BHV se dirige vers une liquidation, 660 salariés concernés",
+   "resume": "Faute d'offre de reprise jugée solide, le grand magasin parisien, en redressement judiciaire depuis novembre, devrait être liquidé début janvier après 170 ans d'existence. Il restera ouvert jusqu'au 11 janvier, date de la décision du tribunal.",
+   "source": {
+    "nom": "Libération",
+    "url": "https://www.liberation.fr/economie/social/le-bhv-sur-la-voie-de-la-liquidation-660-salaries-concernes-20261218_XSGXET2G4FGL7JNTJVEPYO26QI/"
+   },
+   "detail": [
+    "Le tribunal des activités économiques de Paris examinait vendredi le dossier. Trois offres avaient été déposées, dont celle de l'entrepreneur Cédric Meston, qui n'a pas convaincu, et l'une a été suspendue cette semaine. Le président du BHV, Karl-Stéphane Cottendin, parle d'une profonde déception.",
+    "L'enseigne emploie environ 650 à 660 personnes, au magasin du Marais et à Parly 2. Repris aux Galeries Lafayette en 2023 par le groupe de Frédéric Merlin, le BHV avait misé sur un espace Shein, une décision très critiquée qui a fait fuir une partie de la clientèle et des partenaires financiers.",
+    "Les murs ont depuis été cédés au canadien Brookfield, et l'équipe dirigeante avait racheté le fonds de commerce en juin pour tenter un redressement. Le manque de trésorerie a contraint les magasins à fermer pendant un mois en novembre."
+   ]
+  },
+  {
+   "rubrique": "economie",
+   "titre": "Nucléaire : EDF confie le génie civil des six premiers EPR2 aux géants du BTP",
+   "resume": "EDF a attribué vendredi à Vinci, Bouygues, Eiffage, NGE et Razel-Bec le contrat de génie civil des six premiers réacteurs EPR2, estimé à environ 12 milliards d'euros. Les réacteurs seront construits par paires à Penly, Gravelines et au Bugey.",
+   "source": {
+    "nom": "La Dépêche",
+    "url": "https://www.ladepeche.fr/2026/12/18/nucleaire-edf-confie-a-vinci-bouygues-eiffage-nge-et-razel-bec-la-construction-des-six-premiers-epr2-13710788.php"
+   },
+   "image": "https://images.ladepeche.fr/api/v1/images/view/6b25656065954b0ee00f3f92/hd/image.png?v=1",
+   "detail": [
+    "Selon le communiqué d'EDF, le contrat couvre les principaux travaux de génie civil des trois paires de réacteurs prévues en Seine-Maritime, dans le Nord et dans l'Ain. Son montant, de l'ordre de 12 milliards d'euros, est exprimé aux conditions économiques de 2020.",
+    "Ce programme de nouveau nucléaire est le plus important lancé en France depuis des décennies. L'attribution de ce contrat marque une étape industrielle pour un chantier dont les coûts et le calendrier sont suivis de près par l'État et par la Cour des comptes."
+   ]
+  },
+  {
+   "rubrique": "economie",
+   "titre": "Agrial et Terrena fusionnent pour créer Orizera, première coopérative de France",
+   "resume": "Les adhérents des deux coopératives de l'Ouest ont approuvé jeudi leur fusion. Orizera, qui naîtra le 1er janvier 2027 avec environ 13 milliards d'euros de chiffre d'affaires, réunira des marques comme Paysan breton, Père Dodu, Tipiak ou Florette.",
+   "source": {
+    "nom": "Le Monde",
+    "url": "https://www.lemonde.fr/economie-francaise/article/2026/12/18/agriculture-agrial-et-terrena-fusionnent-pour-former-orizera-la-premiere-cooperative-de-france_6822857_1656968.html"
+   },
+   "image": "https://img.lemde.fr/2026/12/18/57/0/7688/3844/644/322/60/0/0d6d2c2_ftp-1-mrabufyler6o-afp-e2y73nq.jpg",
+   "detail": [
+    "La fusion a été votée en assemblées générales extraordinaires à Caen et à Angers, avec 95 % de voix favorables chez Agrial et 90 % chez Terrena. La nouvelle coopérative comptera environ 18 400 exploitations adhérentes et près de 31 000 salariés, avec un siège à Angers.",
+    "La présidence reviendra à Olivier Chaillou, issu de Terrena, et la direction générale à Julien Heillaut, venu d'Agrial. L'Autorité de la concurrence a autorisé l'opération le 10 décembre, à condition que plusieurs activités de collecte de céréales soient cédées.",
+    "Le nouvel ensemble regroupe de nombreuses marques connues du grand public, de Soignon à Danao. Les Jeunes Agriculteurs ont fait part de leurs inquiétudes sur la place laissée aux adhérents dans la gouvernance d'un groupe de cette taille."
+   ]
+  },
+  {
+   "rubrique": "economie",
+   "titre": "Voiture électrique d'occasion : l'aide à l'achat va être supprimée",
+   "resume": "La prime d'environ 340 euros versée depuis septembre pour l'achat d'une voiture électrique d'occasion, financée par les certificats d'économies d'énergie, va disparaître. Un projet d'arrêté a été soumis au Conseil supérieur de l'énergie.",
+   "source": {
+    "nom": "Le Figaro",
+    "url": "https://www.lefigaro.fr/conso/automobile-l-aide-pour-l-achat-d-un-vehicule-electrique-d-occasion-va-etre-supprimee-20261218"
+   },
+   "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/18/b3b9d3c421d0e337ea5eee7c3be77d2f40c8c74bf44d8ea914f1fa7d2f5ab94e.JPG",
+   "detail": [
+    "Depuis le 1er septembre, les acheteurs d'un véhicule électrique d'occasion dont la batterie conserve au moins 80 % de sa capacité pouvaient obtenir une prime payée par les fournisseurs d'énergie. Elle atteignait environ 340 euros pour un particulier et jusqu'à 2 000 euros pour certains professionnels de l'aide à domicile.",
+    "Le média spécialisé Contexte a révélé la suppression, en évoquant des cas de fraude. Le Conseil supérieur de l'énergie a confirmé avoir reçu le projet d'arrêté, sans date de publication. Le fondateur de la société Mobilee regrette une aide supprimée parce qu'elle aurait été trop peu utilisée.",
+    "Les certificats d'économies d'énergie, créés en 2005, obligent les fournisseurs d'énergie à financer des actions d'économies ou de décarbonation. En échange, ils obtiennent des certificats qui leur permettent de prouver qu'ils ont atteint leurs objectifs."
+   ]
+  },
+  {
+   "rubrique": "sciences",
+   "titre": "Un signal radio inattendu capté près d'une étoile voisine",
+   "resume": "Des radiotélescopes européens, dont une station à Nançay, ont détecté un bref signal radio cohérent, comparable à un laser, venant de la naine rouge GJ 725A, à 11,5 années-lumière. Il pourrait être lié à une planète de ce système.",
+   "source": {
+    "nom": "Futura",
+    "url": "https://www.futura-sciences.com/sciences/actualites/astronomie-terre-ete-bombardee-sorte-laser-radio-provenant-peut-etre-planete-proche-systeme-solaire-140251/"
+   },
+   "detail": [
+    "Le signal a été enregistré par le réseau européen LOFAR, qui compte une station à Nançay, dans le Cher. Il s'agit d'une émission de type maser, très basse fréquence, autour de 45 MHz. C'est la plus basse fréquence jamais confirmée pour une émission de ce genre venant d'un autre système stellaire.",
+    "L'émission n'était plus visible lors d'une nouvelle observation trois jours plus tard. Les chercheurs avancent plusieurs explications : une interaction magnétique entre l'étoile et sa planète connue, des aurores sur une planète géante encore inconnue, ou un sursaut de l'étoile. Des observations de suivi sont prévues, notamment avec l'instrument NenuFAR de Nançay."
+   ]
+  },
+  {
+   "rubrique": "sciences",
+   "titre": "Mathématiques : OpenAI revendique des résultats inédits obtenus par une IA",
+   "resume": "OpenAI a publié mi-décembre des travaux dans lesquels ses modèles revendiquent la résolution de problèmes célèbres de théorie des nombres, dont la conjecture de Beal, à l'aide d'une méthode nouvelle. Des mathématiciens attendent une vérification complète.",
+   "source": {
+    "nom": "Libération",
+    "url": "https://www.liberation.fr/sciences/technologie-innovation/apres-linvention-par-lia-dune-theorie-pour-resoudre-un-probleme-les-mathematiques-de-nouveau-bousculees-20261218_PBP2T2T6YVHSJHPYIBPYRYG4MA/"
+   },
+   "detail": [
+    "Le 15 décembre, OpenAI a mis en ligne un manuscrit présentant une preuve de la conjecture de Beal, posée en 1993 et dotée d'un prix d'un million de dollars. Quelques jours plus tôt, l'entreprise avait publié une douzaine de prépublications sur d'autres conjectures. Selon la revue Nature, ces résultats reposeraient sur une théorie élaborée par les modèles eux-mêmes.",
+    "La preuve aurait été contrôlée par l'assistant de preuve Lean, mais des chercheurs, comme Andrew Sutherland au MIT, rappellent qu'une vérification informatique ne remplace pas l'examen par la communauté mathématique. Le débat porte sur la créativité des machines en recherche fondamentale."
+   ]
+  },
+  {
+   "rubrique": "sciences",
+   "titre": "Un séisme de magnitude 4 ressenti près de Pau",
+   "resume": "Une secousse de magnitude 4,0 a été enregistrée vendredi à 23 h 56 à Artix, près de Lacq, à une vingtaine de kilomètres de Pau, selon le Réseau national de surveillance sismique. Plusieurs habitants l'ont ressentie, sans dégâts signalés.",
+   "source": {
+    "nom": "Le Figaro",
+    "url": "https://www.lefigaro.fr/actualite-france/pyrenees-atlantiques-un-seisme-de-magnitude-4-0-enregistre-pres-de-pau-20261219"
+   },
+   "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/19/aa0a5589cabefad41e00c5ddd6a5e382da1531356ee5f48d7f9bf89aacefd22f.jpg",
+   "detail": [
+    "Le foyer du séisme a été localisé à environ quatre kilomètres de profondeur. Sur les réseaux sociaux, des riverains ont raconté avoir senti leurs meubles bouger et décrit une sensation inhabituelle.",
+    "Le bassin de Lacq a abrité pendant soixante ans le plus grand gisement de gaz naturel exploité en France, fermé en 2013. Une étude de l'université de Toulouse publiée en 2024 attribue la sismicité persistante de la zone à l'injection d'eaux industrielles usées dans l'ancien réservoir.",
+    "Selon ces chercheurs, la plupart des secousses se produisent près des limites du réservoir, et l'énergie libérée varie avec les volumes d'eau injectés. La région des Pyrénées est par ailleurs l'une des plus sismiques de France métropolitaine."
+   ]
+  },
+  {
+   "rubrique": "culture",
+   "titre": "Belgique : jusqu'à 6 500 faux tableaux saisis, une exposition Picasso en Bretagne en cause",
+   "resume": "Le parquet de Liège a annoncé la saisie de 5 500 à 6 500 œuvres soupçonnées d'être des contrefaçons de Picasso, Miró, Dalí, Monet, Chagall ou Matisse. L'enquête a débuté avec une exposition Picasso au château de Kérouzéré, dans le Finistère.",
+   "source": {
+    "nom": "Euronews",
+    "url": "https://fr.euronews.com/2026/12/18/la-belgique-saisit-jusqua-6-500-oeuvres-dart-dans-une-vaste-affaire-de-contrefacon"
+   },
+   "detail": [
+    "Les œuvres ont été découvertes en décembre lors de perquisitions dans des domiciles et des entrepôts en Belgique. Selon les expertises, la quasi-totalité des pièces examinées étaient fausses. Le réseau aurait des ramifications en Belgique, en France, en Italie et en Turquie.",
+    "L'exposition « Pablo Picasso… destins croisés », ouverte en mai à Sibiril, a été fermée et presque toutes les œuvres saisies. Le propriétaire du château a porté plainte et dit avoir été trompé. Le principal suspect, présenté comme le commissaire de l'exposition, est mort au début du mois."
+   ]
+  },
+  {
+   "rubrique": "culture",
+   "titre": "Le Stade de France a battu son record de concerts en 2026",
+   "resume": "Le stade de Saint-Denis a accueilli en 2026 plus de concerts que jamais, avec notamment Aya Nakamura, Jul, David Guetta, Bruno Mars, The Weeknd et BTS. Le précédent record, établi en 2025, était de 17 concerts.",
+   "source": {
+    "nom": "Billboard France",
+    "url": "https://fr.billboard.com/?p=5209"
+   },
+   "detail": [
+    "Billboard France comptait dès l'annonce de la saison 18 concerts confirmés, et d'autres dates se sont ajoutées ensuite. Plusieurs artistes ont joué plusieurs soirs : trois pour Aya Nakamura, David Guetta et Bruno Mars, quatre pour The Weeknd. Jay-Z, PLK, Fally Ipupa et System of a Down figuraient aussi à l'affiche.",
+    "Cette programmation confirme l'essor des concerts en stade en France, porté par des tournées internationales et par des artistes français capables de remplir de très grandes jauges plusieurs soirs de suite."
+   ]
+  },
+  {
+   "rubrique": "sport",
+   "titre": "Roberto Martinez proche de devenir sélectionneur des États-Unis",
+   "resume": "L'Espagnol Roberto Martinez, ancien sélectionneur de la Belgique et du Portugal, est en négociations avancées avec la fédération américaine pour diriger l'équipe nationale jusqu'à la Coupe du monde 2030. Il succéderait à Mauricio Pochettino.",
+   "source": {
+    "nom": "Le Figaro",
+    "url": "https://www.lefigaro.fr/sports/football/foot-roberto-martinez-en-passe-d-etre-nomme-selectionneur-des-etats-unis-20261218"
+   },
+   "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/18/4344b904d09042dbd05b3231dc943d5059a1a5b650bf14efe0f68e2f987ca402.jpg",
+   "detail": [
+    "Âgé de 53 ans, Roberto Martinez est libre depuis l'élimination du Portugal en huitièmes de finale du Mondial 2026. Il avait auparavant mené la Belgique à la troisième place de la Coupe du monde 2018 et remporté la Ligue des nations avec le Portugal.",
+    "Le poste est vacant depuis le départ de Mauricio Pochettino pour Manchester United en novembre, quelques mois après avoir prolongé son contrat avec la fédération américaine. Passé par Swansea, Wigan et Everton, l'Espagnol connaît bien le football anglophone.",
+    "Le prochain rendez-vous de la sélection américaine est fixé au 25 mars à Los Angeles, face au Mexique, en demi-finale de la Ligue des nations de la Concacaf."
+   ]
+  },
+  {
+   "rubrique": "sport",
+   "titre": "Cyclisme : Tadej Pogacar vise le Tour, Paris-Roubaix et les Mondiaux en 2027",
+   "resume": "Le quintuple vainqueur du Tour de France a dévoilé son programme 2027, centré sur trois courses françaises : un sixième Tour, une première victoire sur Paris-Roubaix et un troisième titre mondial, en Haute-Savoie fin août.",
+   "source": {
+    "nom": "La Dépêche",
+    "url": "https://www.ladepeche.fr/2026/12/18/tadej-pogacar-le-programme-du-quintuple-vainqueur-du-tour-de-france-pour-la-saison-2027-est-connu-il-vise-trois-objectifs-majeurs-en-france-13710609.php"
+   },
+   "image": "https://images.ladepeche.fr/api/v1/images/view/6b258bb6c726aff1070eb19a/hd/image.jpg?v=1",
+   "detail": [
+    "Vainqueur du Tour en 2020, 2021, 2024, 2025 et 2026, le Slovène tentera de devenir le premier coureur à l'emporter six fois. Il cherchera aussi à gagner Paris-Roubaix, la seule grande classique pavée qui lui échappe encore après deux deuxièmes places.",
+    "Toujours en reprise après une grave blessure sur la Vuelta, il reprendra la compétition en février au Tour des Émirats. Il enchaînera ensuite le Tour des Flandres, Paris-Roubaix et Liège-Bastogne-Liège.",
+    "Le championnat du monde est prévu le 29 août en Haute-Savoie. Son équipe UAE Emirates n'a pas encore précisé sa préparation pour le Tour, qui dépendra d'une éventuelle participation à la Vuelta."
+   ]
+  },
+  {
+   "rubrique": "insolite",
+   "titre": "Un hôtel bourguignon classé deuxième meilleur hôtel du monde pour les chiens",
+   "resume": "L'Hostellerie de Levernois, près de Beaune, arrive deuxième du classement mondial Roch Dog Friendly des hôtels les plus accueillants pour les chiens, derrière un établissement de Miami. Plus de 3 000 hôtels ont été évalués.",
+   "source": {
+    "nom": "Euronews",
+    "url": "https://fr.euronews.com/2026/12/18/les-meilleurs-hotels-pour-chiens-en-europe-selon-roch-dog-friendly-standard"
+   },
+   "detail": [
+    "Le classement repose sur une grille de critères : gamelles en chambre, accès aux espaces communs, tarifs clairement affichés. Les hôtels sont notés de A+ à F, gratuitement, sans possibilité de payer pour améliorer leur note. Huit établissements européens figurent dans le top 10.",
+    "À Levernois, les chiens sont acceptés sans supplément et sans limite de taille dans toutes les chambres, ainsi qu'au bar et au restaurant. L'hôtel cinq étoiles dispose d'un parc de sept hectares et propose un service de promenade."
+   ]
+  },
+  {
+   "rubrique": "insolite",
+   "titre": "Soigné 18 mois pour une migraine, un pilote souffrait en fait de son casque",
+   "resume": "Un pilote de chasse indien de 29 ans a été traité pendant un an et demi pour des migraines. La cause réelle était bien plus simple : un casque trop serré. Ses douleurs ont disparu dès qu'il a reçu un casque à sa taille.",
+   "source": {
+    "nom": "Futura",
+    "url": "https://www.futura-sciences.com/sante/actualites/migraine-traite-migraine-pendant-18-mois-ce-pilote-avait-probleme-bien-plus-simple-voici-veritable-cause-k8p9-140223/"
+   },
+   "detail": [
+    "Les maux de tête du pilote avaient commencé lorsqu'il avait changé de casque, sans qu'il fasse le rapprochement. Les médecins ont fini par diagnostiquer une céphalée par compression externe : plus le casque était porté longtemps, plus la douleur augmentait.",
+    "Ce cas, décrit dans une revue indienne de médecine aéronautique, rappelle qu'un objet porté sur la tête peut provoquer des douleurs proches de la migraine. Ce type de céphalée est parfois appelé « céphalée des lunettes de natation »."
+   ]
+  }
+ ]
+}
