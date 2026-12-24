@@ -2,7 +2,7 @@
 const STORE = 'ousta.isoloir';
 const C = DATA.candidats, Q = DATA.questions, T = DATA.themes;
 const RAPIDE = 15;
-const PREMIER_TOUR = new Date('2027-04-18T08:00:00+02:00');
+const PREMIER_TOUR = new Date('2027-04-11T08:00:00+02:00');
 const COULEURS = ['#fbbf24', '#fb7185', '#a78bfa', '#22d3ee', '#a3e635', '#f472b6', '#fdba74', '#2dd4bf', '#86efac',
   '#c084fc', '#fcd34d', '#93c5fd', '#fb923c', '#818cf8', '#5eead4', '#facc15', '#38bdf8', '#e879f9', '#34d399',
   '#f0abfc', '#bef264', '#fda4af', '#7dd3fc'];
@@ -128,7 +128,7 @@ function accueil() {
       <p>Réponds aux questions, découvre de quel candidat tu es le plus proche.</p>
     </div>
     <div class="compte" id="compte"></div>
-    <div class="sous-compte">avant le 1er tour, le dimanche 18 avril 2027</div>
+    <div class="sous-compte">avant le 1er tour, le dimanche 11 avril 2027</div>
     ${duel ? `<div class="duel-banner">⚔️ <b>${esc(duel.nom || 'Un proche')}</b> te défie ! Réponds aux mêmes ${Object.keys(decode(duel.code)).length} questions et compare.<button class="btn go" id="b-duel" style="margin-top:10px">Relever le défi</button></div>` : ''}
     ${p ? `<button class="btn go" id="b-reprendre">Reprendre ma partie<small>${Object.keys(p.reps).length} / ${p.ordre.length} réponses</small></button>` : ''}
     <button class="btn ${p || duel ? 'secondary' : 'go'}" id="b-rapide">Partie rapide<small>${RAPIDE} questions · 3 minutes</small></button>
